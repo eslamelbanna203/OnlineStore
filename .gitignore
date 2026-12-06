@@ -35,9 +35,9 @@ Thumbs.db
 
 # Package source maps and development-only library files
 **/*.map
-OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-grid*
-OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot*
-OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities*
-OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-*.js
-OnlineStore/wwwroot/lib/bootstrap/dist/js/bootstrap.esm*
-OnlineStore/wwwroot/lib/jquery/dist/jquery.slim*
+ITI_OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-grid*
+ITI_OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot*
+ITI_OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities*
+ITI_OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-*.js
+ITI_OnlineStore/wwwroot/lib/bootstrap/dist/js/bootstrap.esm*
+ITI_OnlineStore/wwwroot/lib/jquery/dist/jquery.slim*

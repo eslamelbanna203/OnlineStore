@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - run: dotnet restore OnlineStore/OnlineStore.csproj
-      - run: dotnet build OnlineStore/OnlineStore.csproj --no-restore --configuration Release
+      - run: dotnet restore ITI_OnlineStore/ITI_OnlineStore.csproj
+      - run: dotnet build ITI_OnlineStore/ITI_OnlineStore.csproj --no-restore --configuration Release
