@@ -113,9 +113,13 @@ using (var scope = app.Services.CreateScope())
     }
 
     await DbInitializer.SeedRolesAsync(scope.ServiceProvider);
+    await DbInitializer.SeedBootstrapAdminAsync(scope.ServiceProvider, builder.Configuration);
 
-    if (app.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("DemoCatalog:Enabled"))
-        await DbInitializer.SeedDemoCatalogAsync(scope.ServiceProvider);
+    if (app.Environment.IsDevelopment())
+    {
+        if (builder.Configuration.GetValue<bool>("DemoCatalog:Enabled"))
+            await DbInitializer.SeedDemoCatalogAsync(scope.ServiceProvider);
+    }
 }
 
 app.Run();

@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,33 +21,33 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">المنتجات</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Shop</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             @if (User.IsInRole("Customer") && !User.IsInRole("Seller"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Request">Become a Seller</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Request">Become a seller</a>
                                 </li>
                             }
                             @if (User.IsInRole("Seller"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Dashboard">Seller Dashboard</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Dashboard">Seller dashboard</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerProducts" asp-action="Index">My Products</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerProducts" asp-action="Index">My products</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerOrders" asp-action="Index">Seller Orders</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerOrders" asp-action="Index">Seller orders</a>
                                 </li>
                             }
                             @if (User.IsInRole("Administrator"))
                             {
 
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin dashboard</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a>
@@ -92,10 +92,10 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Create account</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Log in</a>
                             </li>
                         }
                         @* Student 4: cart link (logged-in users only) *@
@@ -118,7 +118,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - OnlineStore - <a asp-area="" asp-controller="Home" asp-action="Privacy">الخصوصية</a>
+            &copy; 2026 - OnlineStore - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <partial name="_Chatbot" />

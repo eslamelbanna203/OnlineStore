@@ -1,34 +1,36 @@
 @model IEnumerable<FinalProject.Models.Product>
 @{
-    ViewData["Title"] = "متجرك";
+    ViewData["Title"] = "Home";
     var categories = ViewBag.Categories as IEnumerable<FinalProject.Models.Category> ?? Enumerable.Empty<FinalProject.Models.Category>();
 }
 <section class="store-hero rounded-4 p-4 p-md-5 mb-5">
     <div class="row align-items-center g-4">
-        <div class="col-lg-7"><span class="badge text-bg-light mb-3">تسوّق بسهولة وأمان</span><h1 class="display-5 fw-bold mb-3">كل اللي بتحبه، في مكان واحد</h1><p class="lead mb-4">اكتشف منتجات مختارة، قارن الأسعار، واطلب احتياجاتك بخطوات بسيطة.</p><a asp-controller="Products" asp-action="Index" class="btn btn-light btn-lg fw-semibold">تصفّح كل المنتجات</a></div>
-        <div class="col-lg-5 text-center" aria-hidden="true"><div class="hero-mark">سوق</div></div>
+        <div class="col-lg-7"><span class="badge text-bg-light mb-3">A better way to shop</span><h1 class="display-5 fw-bold mb-3">Find what you need, all in one place.</h1><p class="lead mb-4">Browse carefully selected products, compare prices, and place your order in a few simple steps.</p><a asp-controller="Products" asp-action="Index" class="btn btn-light btn-lg fw-semibold">Shop all products</a></div>
+        <div class="col-lg-5 text-center" aria-hidden="true"><div class="hero-mark">OS</div></div>
     </div>
 </section>
 @if (categories.Any())
 {
-<section class="mb-5"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h3 mb-0">تسوّق حسب القسم</h2><a asp-controller="Products" asp-action="Index" class="link-primary">كل الأقسام</a></div><div class="row row-cols-2 row-cols-md-4 g-3">
+<section class="mb-5"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h3 mb-0">Shop by category</h2><a asp-controller="Products" asp-action="Index" class="link-primary">All categories</a></div><div class="row row-cols-2 row-cols-md-4 g-3">
 @foreach (var category in categories)
 {
 <div class="col"><a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id" class="category-tile card h-100 text-decoration-none"><div class="card-body"><span class="category-icon" aria-hidden="true">✦</span><h3 class="h6 text-dark mt-2 mb-1">@category.Name</h3><p class="small text-muted mb-0">@category.Description</p></div></a></div>
 }
 </div></section>
 }
-<section class="mb-5"><div class="d-flex justify-content-between align-items-center mb-3"><div><span class="text-primary fw-semibold small">اختياراتنا</span><h2 class="h3 mb-0">أحدث المنتجات</h2></div><a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">عرض الكل</a></div>
+<section class="mb-5"><div class="d-flex justify-content-between align-items-center mb-3"><div><span class="text-primary fw-semibold small">Our picks</span><h2 class="h3 mb-0">Latest products</h2></div><a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">View all</a></div>
 @if (!Model.Any())
 {
-<div class="alert alert-info">لسه مفيش منتجات. سجّل كبائع وأضف منتجاتك أو جهّز قاعدة البيانات للبيانات التجريبية.</div>
+<div class="alert alert-info">There are no products yet. Register as a seller to add products to the store.</div>
 }
 else
 {
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
 @foreach (var product in Model)
 {
-<div class="col"><article class="card product-card h-100"><img src="~/images/products/@product.ImagePath" class="card-img-top" alt="@product.Name" loading="lazy" /><div class="card-body d-flex flex-column"><span class="small text-muted">@product.Category?.Name</span><h3 class="h6 mt-1">@product.Name</h3><p class="text-muted small flex-grow-1">@(product.Description.Length > 76 ? product.Description[..76] + "..." : product.Description)</p><div class="d-flex justify-content-between align-items-center"><strong class="text-primary">@product.Price.ToString("N2") ج.م</strong><a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-dark">التفاصيل</a></div></div></article></div>
+<div class="col"><article class="card product-card h-100">
+@if (!string.IsNullOrWhiteSpace(product.ImagePath)) { <img src="~/images/products/@product.ImagePath" class="card-img-top" alt="@product.Name" loading="lazy" /> }
+<div class="card-body d-flex flex-column"><span class="small text-muted">@product.Category?.Name</span><h3 class="h6 mt-1">@product.Name</h3><p class="text-muted small flex-grow-1">@(product.Description.Length > 76 ? product.Description[..76] + "..." : product.Description)</p><div class="d-flex justify-content-between align-items-center"><strong class="text-primary">@product.Price.ToString("N2") EGP</strong><a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-dark">Details</a></div></div></article></div>
 }
 </div>
 }

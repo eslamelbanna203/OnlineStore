@@ -13,7 +13,17 @@
 2. تأكد أن SQL Server LocalDB مثبت ويعمل. إذا تعذر تشغيله، استخدم SQL Server آخر واضبط الاتصال عبر User Secrets.
 3. اجعل `OnlineStore` مشروع التشغيل وشغّله بملف تعريف HTTPS.
 
-في Development يطبق التطبيق migrations تلقائيًا ويضيف أربعة أقسام وستة منتجات تجريبية عند عدم وجود منتجات. السلوك مضبوط في `appsettings.Development.json` فقط. لا تُطبّق migrations تلقائيًا في الإنتاج.
+في Development يطبق التطبيق migrations تلقائيًا، ويحدّث بيانات الكتالوج التجريبي لتطابق الصور الموجودة. السلوك مضبوط في `appsettings.Development.json` فقط. لا تُطبّق migrations تلقائيًا في الإنتاج.
+
+لإنشاء مسؤول أول مرة في Development، اضبط البريد وكلمة المرور في User Secrets قبل تشغيل التطبيق. يمكن تمرير المتغيرين نفسيهما في بيئة النشر عند أول تشغيل:
+
+```powershell
+cd OnlineStore
+dotnet user-secrets set "BootstrapAdmin:Email" "admin@example.com"
+dotnet user-secrets set "BootstrapAdmin:Password" "<a strong password>"
+```
+
+ستظهر وصلة **Admin dashboard** بعد تسجيل الدخول بحساب المسؤول. حسابات التسجيل الجديدة تبدأ كعملاء، وتحتاج موافقة الإدارة لتصبح بائعًا.
 
 ## التشغيل من الطرفية
 
