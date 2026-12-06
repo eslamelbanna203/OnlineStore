@@ -103,6 +103,8 @@ namespace FinalProject.Data
                 category.Name = definition.Name;
                 category.Description = definition.Description;
                 categories[definition.Name] = category;
+                if (!string.IsNullOrWhiteSpace(definition.LegacyName))
+                    categories[definition.LegacyName] = category;
             }
             await context.SaveChangesAsync();
 
