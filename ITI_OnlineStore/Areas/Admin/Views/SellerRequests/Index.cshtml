@@ -1,9 +1,9 @@
-﻿@model List<FinalProject.ViewModels.AdminSellerRequestViewModel>
+@model List<FinalProject.ViewModels.AdminSellerRequestViewModel>
 @{
-    ViewData["Title"] = "Seller Requests";
+    ViewData["Title"] = "طلبات البائعين";
 }
 
-<h2>Seller Requests</h2>
+<h2>طلبات البائعين</h2>
 
 @if (TempData["Success"] != null)
 {
@@ -17,11 +17,11 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Request Date</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th>الاسم</th>
+            <th>البريد الإلكتروني</th>
+            <th>تاريخ الطلب</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
         </tr>
     </thead>
     <tbody>
@@ -31,15 +31,15 @@
                 <td>@request.FullName</td>
                 <td>@request.Email</td>
                 <td>@request.RequestDate.ToString("g")</td>
-                <td>@request.Status</td>
+                <td>@request.Status.ToArabicLabel()</td>
                 <td>
                     @if (request.Status == FinalProject.Models.SellerRequestStatus.Pending)
                     {
                         <form asp-action="Approve" asp-route-id="@request.Id" method="post" style="display:inline">
-                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            <button type="submit" class="btn btn-success btn-sm">موافقة</button>
                         </form>
                         <form asp-action="Reject" asp-route-id="@request.Id" method="post" style="display:inline">
-                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                            <button type="submit" class="btn btn-danger btn-sm">رفض</button>
                         </form>
                     }
                 </td>

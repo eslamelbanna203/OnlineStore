@@ -44,7 +44,7 @@ namespace FinalProject.Controllers
 
         private IActionResult NotApprovedResult()
         {
-            TempData["Error"] = "Only approved sellers can manage products. Please submit a seller request.";
+            TempData["Error"] = "يمكن للبائعين المقبولين فقط إدارة المنتجات. يرجى إرسال طلب بائع.";
             return RedirectToAction("Request", "Seller");
         }
 
@@ -83,10 +83,10 @@ namespace FinalProject.Controllers
             if (seller == null) return NotApprovedResult();
 
             if (!await _context.Categories.AnyAsync(c => c.Id == vm.CategoryId))
-                ModelState.AddModelError(nameof(vm.CategoryId), "Selected category does not exist.");
+                ModelState.AddModelError(nameof(vm.CategoryId), "الفئة المحددة غير موجودة.");
 
             if (vm.ImageFile == null)
-                ModelState.AddModelError(nameof(vm.ImageFile), "Please upload a product image.");
+                ModelState.AddModelError(nameof(vm.ImageFile), "يرجى رفع صورة للمنتج.");
             else
             {
                 var error = ValidateImage(vm.ImageFile);
@@ -114,7 +114,7 @@ namespace FinalProject.Controllers
             _context.Products.Add(product);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Product added successfully.";
+            TempData["Success"] = "تمت إضافة المنتج بنجاح.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -159,7 +159,7 @@ namespace FinalProject.Controllers
             if (product == null) return NotFound();
 
             if (!await _context.Categories.AnyAsync(c => c.Id == vm.CategoryId))
-                ModelState.AddModelError(nameof(vm.CategoryId), "Selected category does not exist.");
+                ModelState.AddModelError(nameof(vm.CategoryId), "الفئة المحددة غير موجودة.");
 
             if (vm.ImageFile != null)
             {
@@ -189,7 +189,7 @@ namespace FinalProject.Controllers
 
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Product updated successfully.";
+            TempData["Success"] = "تم تحديث المنتج بنجاح.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -209,14 +209,14 @@ namespace FinalProject.Controllers
 
             if (quantity < 0 || quantity > 100000)
             {
-                TempData["Error"] = "Quantity must be between 0 and 100000.";
+                TempData["Error"] = "يجب أن تكون الكمية بين ٠ و١٠٠٠٠٠.";
                 return RedirectToAction(nameof(Index));
             }
 
             product.AvailableQuantity = quantity;
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = $"Quantity of \"{product.Name}\" updated to {quantity}.";
+            TempData["Success"] = $"تم تحديث كمية \"{product.Name}\" إلى {quantity}.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -252,7 +252,7 @@ namespace FinalProject.Controllers
             _context.Products.Remove(product);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Product deleted.";
+            TempData["Success"] = "تم حذف المنتج.";
             return RedirectToAction(nameof(Index));
         }
 

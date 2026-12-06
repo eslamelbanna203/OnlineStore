@@ -33,15 +33,15 @@ namespace FinalProject.ViewModels
         public List<CartItemViewModel> Items { get; set; } = new();
         public decimal Total => Items.Sum(i => i.LineTotal);
 
-        [Required(ErrorMessage = "Shipping address is required.")]
+        [Required(ErrorMessage = "عنوان الشحن مطلوب.")]
         [StringLength(300, MinimumLength = 10)]
-        [Display(Name = "Shipping Address")]
+        [Display(Name = "عنوان الشحن")]
         public string ShippingAddress { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Phone number is required.")]
+        [Required(ErrorMessage = "رقم الهاتف مطلوب.")]
         [Phone]
         [StringLength(20)]
-        [Display(Name = "Phone Number")]
+        [Display(Name = "رقم الهاتف")]
         public string PhoneNumber { get; set; } = string.Empty;
     }
 }

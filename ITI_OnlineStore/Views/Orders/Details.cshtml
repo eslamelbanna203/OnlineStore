@@ -1,9 +1,9 @@
-﻿@model FinalProject.Models.Order
+@model FinalProject.Models.Order
 @{
-    ViewData["Title"] = "Order #" + Model.Id;
+    ViewData["Title"] = "طلب رقم #" + Model.Id;
 }
 
-<h1 class="mb-3">Order #@Model.Id</h1>
+<h1 class="mb-3">طلب رقم #@Model.Id</h1>
 
 @if (TempData["Success"] != null)
 {
@@ -16,20 +16,20 @@
 
 <div class="row mb-4">
     <div class="col-md-6">
-        <p><strong>Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
-        <p><strong>Status:</strong> @await Html.PartialAsync("_OrderStatusBadge", Model.Status)</p>
-        <p><strong>Shipping address:</strong> @Model.ShippingAddress</p>
-        <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+        <p><strong>التاريخ:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+        <p><strong>الحالة:</strong> @await Html.PartialAsync("_OrderStatusBadge", Model.Status)</p>
+        <p><strong>عنوان الشحن:</strong> @Model.ShippingAddress</p>
+        <p><strong>الهاتف:</strong> @Model.PhoneNumber</p>
     </div>
 </div>
 
 <table class="table align-middle">
     <thead>
         <tr>
-            <th>Product</th>
-            <th>Unit Price</th>
-            <th>Quantity</th>
-            <th class="text-end">Line Total</th>
+            <th>المنتج</th>
+            <th>سعر الوحدة</th>
+            <th>الكمية</th>
+            <th class="text-end">إجمالي السطر</th>
         </tr>
     </thead>
     <tbody>
@@ -43,7 +43,7 @@
                     }
                     else
                     {
-                        <span>@item.ProductName <small class="text-muted">(no longer available)</small></span>
+                        <span>@item.ProductName <small class="text-muted">(لم يعد متاحًا)</small></span>
                     }
                 </td>
                 <td>@item.UnitPrice.ToString("C")</td>
@@ -54,18 +54,18 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="3" class="text-end">Total</th>
+            <th colspan="3" class="text-end">الإجمالي</th>
             <th class="text-end">@Model.TotalAmount.ToString("C")</th>
         </tr>
     </tfoot>
 </table>
 
-<a asp-action="Index" class="btn btn-outline-secondary">Back to My Orders</a>
+<a asp-action="Index" class="btn btn-outline-secondary">العودة إلى طلباتي</a>
 
 @if (FinalProject.Models.OrderStatusRules.CanCustomerCancel(Model.Status))
 {
     <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="d-inline"
-          onsubmit="return confirm('Are you sure you want to cancel this order?');">
-        <button type="submit" class="btn btn-danger">Cancel Order</button>
+          onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟');">
+        <button type="submit" class="btn btn-danger">إلغاء الطلب</button>
     </form>
 }

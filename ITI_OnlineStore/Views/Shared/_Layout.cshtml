@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,65 +15,65 @@
             <div class="container-fluid">
                 <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">OnlineStore</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="تبديل التنقل">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Shop</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">المتجر</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             @if (User.IsInRole("Customer") && !User.IsInRole("Seller"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Request">Become a seller</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Request">انضم كبائع</a>
                                 </li>
                             }
                             @if (User.IsInRole("Seller"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Dashboard">Seller dashboard</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Seller" asp-action="Dashboard">لوحة البائع</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerProducts" asp-action="Index">My products</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerProducts" asp-action="Index">منتجاتي</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerOrders" asp-action="Index">Seller orders</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="SellerOrders" asp-action="Index">طلبات البائع</a>
                                 </li>
                             }
                             @if (User.IsInRole("Administrator"))
                             {
 
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin dashboard</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">لوحة الإدارة</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Users" asp-action="Index">المستخدمون</a>
                                 </li>
 
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="SellerRequests" asp-action="Index">Seller Requests</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="SellerRequests" asp-action="Index">طلبات البائعين</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Categories" asp-action="Index">Categories</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Categories" asp-action="Index">الفئات</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Products" asp-action="Index">Manage Products</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Products" asp-action="Index">إدارة المنتجات</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Orders" asp-action="Index">All Orders</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Orders" asp-action="Index">كل الطلبات</a>
                                 </li>
                             }
                             @if (!User.IsInRole("Administrator"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Index">My Orders</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Index">طلباتي</a>
                                 </li>
                             }
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Wishlist" asp-action="Index">Wishlist</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Wishlist" asp-action="Index">قائمة الأمنيات</a>
                             </li>
                         }
                     </ul>
@@ -81,28 +81,28 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-dark">Hello, @User.Identity.Name</span>
+                                <span class="nav-link text-dark">مرحبًا، @User.Identity.Name</span>
                             </li>
                             <li class="nav-item">
                                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-                                    <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+                                    <button type="submit" class="nav-link btn btn-link text-dark">تسجيل الخروج</button>
                                 </form>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Create account</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">إنشاء حساب</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Log in</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">تسجيل الدخول</a>
                             </li>
                         }
                         @* Student 4: cart link (logged-in users only) *@
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Cart" asp-action="Index">السلة</a>
                             </li>
                         }
                     </ul>
@@ -118,7 +118,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - OnlineStore - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - OnlineStore - <a asp-area="" asp-controller="Home" asp-action="Privacy">الخصوصية</a>
         </div>
     </footer>
     <partial name="_Chatbot" />

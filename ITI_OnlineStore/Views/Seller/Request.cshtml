@@ -1,9 +1,9 @@
-﻿@model FinalProject.ViewModels.SellerRequestViewModel
+@model FinalProject.ViewModels.SellerRequestViewModel
 @{
-    ViewData["Title"] = "Request to become a Seller";
+    ViewData["Title"] = "طلب الانضمام كبائع";
 }
 
-<h2>Request to become a Seller</h2>
+<h2>طلب الانضمام كبائع</h2>
 
 @if (TempData["Success"] != null)
 {
@@ -16,19 +16,19 @@
 
 @if (Model.IsAlreadySeller)
 {
-    <p>You are already an approved seller.</p>
+    <p>تمت الموافقة على طلبك وأصبحت بائعًا بالفعل.</p>
 }
 else if (Model.HasPendingRequest)
 {
-    <p>You have a pending seller request. Please wait for administrator review.</p>
+    <p>لديك طلب بائع قيد المراجعة. يرجى انتظار مراجعة الإدارة.</p>
 }
 else
 {
     @if (Model.WasRejected)
     {
-        <p class="text-warning">Your previous seller request was rejected. You may submit a new one.</p>
+        <p class="text-warning">تم رفض طلبك السابق لتصبح بائعًا. يمكنك إرسال طلب جديد.</p>
     }
     <form asp-action="Request" method="post">
-        <button type="submit" class="btn btn-primary">Submit Seller Request</button>
+        <button type="submit" class="btn btn-primary">إرسال طلب البائع</button>
     </form>
 }

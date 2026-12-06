@@ -1,11 +1,11 @@
-﻿@model IEnumerable<FinalProject.Models.Category>
+@model IEnumerable<FinalProject.Models.Category>
 @{
-    ViewData["Title"] = "Categories";
+    ViewData["Title"] = "الفئات";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1>Categories</h1>
-    <a asp-action="Create" class="btn btn-primary">Add Category</a>
+    <h1>الفئات</h1>
+    <a asp-action="Create" class="btn btn-primary">إضافة فئة</a>
 </div>
 
 @if (TempData["Success"] != null)
@@ -19,17 +19,17 @@
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No categories yet. Create the first one.</div>
+    <div class="alert alert-info">لا توجد فئات بعد. أنشئ الفئة الأولى.</div>
 }
 else
 {
     <table class="table table-bordered align-middle">
         <thead class="table-light">
             <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Products</th>
-                <th style="width:170px">Actions</th>
+                <th>الاسم</th>
+                <th>الوصف</th>
+                <th>المنتجات</th>
+                <th style="width:170px">الإجراءات</th>
             </tr>
         </thead>
         <tbody>
@@ -40,8 +40,8 @@ else
                     <td>@item.Description</td>
                     <td>@item.Products.Count</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">تعديل</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">حذف</a>
                     </td>
                 </tr>
             }

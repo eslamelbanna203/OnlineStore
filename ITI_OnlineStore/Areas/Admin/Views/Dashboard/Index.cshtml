@@ -1,53 +1,53 @@
-﻿@model FinalProject.ViewModels.AdminDashboardViewModel
+@model FinalProject.ViewModels.AdminDashboardViewModel
 @{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = "لوحة الإدارة";
 }
 
-<h1 class="mb-4">Admin Dashboard</h1>
+<h1 class="mb-4">لوحة الإدارة</h1>
 
 <div class="row g-3">
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">Total Customers</h6>
+                <h6 class="card-subtitle text-muted mb-2">إجمالي العملاء</h6>
                 <p class="display-6 mb-2">@Model.TotalCustomers</p>
-                <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="small">Manage users</a>
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="small">إدارة المستخدمين</a>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">Total Sellers</h6>
+                <h6 class="card-subtitle text-muted mb-2">إجمالي البائعين</h6>
                 <p class="display-6 mb-2">@Model.TotalSellers</p>
-                <a asp-area="Admin" asp-controller="SellerRequests" asp-action="Index" class="small">Seller requests</a>
+                <a asp-area="Admin" asp-controller="SellerRequests" asp-action="Index" class="small">طلبات البائعين</a>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">Total Products</h6>
+                <h6 class="card-subtitle text-muted mb-2">إجمالي المنتجات</h6>
                 <p class="display-6 mb-2">@Model.TotalProducts</p>
-                <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="small">Manage products</a>
+                <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="small">إدارة المنتجات</a>
             </div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">Total Orders</h6>
+                <h6 class="card-subtitle text-muted mb-2">إجمالي الطلبات</h6>
                 <p class="display-6 mb-2">@Model.TotalOrders</p>
-                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="small">View all orders</a>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="small">عرض كل الطلبات</a>
             </div>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card text-center h-100 border-warning">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">Pending Orders</h6>
+                <h6 class="card-subtitle text-muted mb-2">الطلبات المعلقة</h6>
                 <p class="display-6 mb-2">@Model.PendingOrders</p>
-                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" asp-route-status="Pending" class="small">View pending orders</a>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" asp-route-status="Pending" class="small">عرض الطلبات المعلقة</a>
             </div>
         </div>
     </div>

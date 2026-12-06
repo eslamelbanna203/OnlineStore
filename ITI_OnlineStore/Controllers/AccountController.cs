@@ -49,7 +49,7 @@
             var existingUser = await _userManager.FindByEmailAsync(model.Email);
             if (existingUser != null)
             {
-                ModelState.AddModelError(string.Empty, "This email is already registered.");
+                ModelState.AddModelError(string.Empty, "هذا البريد الإلكتروني مسجل بالفعل.");
                 return View(model);
             }
 
@@ -70,7 +70,7 @@
                 {
                     await _userManager.DeleteAsync(user);
                     foreach (var error in roleResult.Errors)
-                        ModelState.AddModelError(string.Empty, error.Description);
+                        ModelState.AddModelError(string.Empty, ArabicIdentityError(error.Code));
                     return View(model);
                 }
 
@@ -79,7 +79,7 @@
             }
 
             foreach (var error in result.Errors)
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, ArabicIdentityError(error.Code));
 
             return View(model);
         }
@@ -110,8 +110,8 @@
             {
                 var check = await _signInManager.CheckPasswordSignInAsync(existingUser, model.Password, lockoutOnFailure: false);
                 ModelState.AddModelError(string.Empty, check.Succeeded
-                    ? "Your account has been suspended. Please contact the administrator."
-                    : "Invalid login attempt.");
+                    ? "تم إيقاف حسابك. يرجى التواصل مع الإدارة."
+                    : "بيانات تسجيل الدخول غير صحيحة.");
                 return View(model);
             }
 
@@ -126,7 +126,7 @@
                 return RedirectToAction("Index", "Home");
             }
 
-            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+            ModelState.AddModelError(string.Empty, "بيانات تسجيل الدخول غير صحيحة.");
             return View(model);
         }
 
@@ -143,5 +143,20 @@
         {
             return View();
         }
+
+        private static string ArabicIdentityError(string code) => code switch
+        {
+            "DuplicateUserName" => "اسم المستخدم مستخدم بالفعل.",
+            "DuplicateEmail" => "البريد الإلكتروني مسجل بالفعل.",
+            "InvalidUserName" => "اسم المستخدم غير صالح.",
+            "InvalidEmail" => "عنوان البريد الإلكتروني غير صالح.",
+            "PasswordTooShort" => "كلمة المرور قصيرة جدًا.",
+            "PasswordRequiresNonAlphanumeric" => "يجب أن تحتوي كلمة المرور على رمز خاص.",
+            "PasswordRequiresDigit" => "يجب أن تحتوي كلمة المرور على رقم.",
+            "PasswordRequiresLower" => "يجب أن تحتوي كلمة المرور على حرف صغير.",
+            "PasswordRequiresUpper" => "يجب أن تحتوي كلمة المرور على حرف كبير.",
+            "PasswordRequiresUniqueChars" => "يجب أن تحتوي كلمة المرور على عدد أكبر من الأحرف المختلفة.",
+            _ => "تعذر إنشاء الحساب. يرجى مراجعة البيانات والمحاولة مرة أخرى."
+        };
     }
 }

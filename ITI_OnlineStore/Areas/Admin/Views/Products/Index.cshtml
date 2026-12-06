@@ -1,9 +1,9 @@
-﻿@model IEnumerable<FinalProject.Models.Product>
+@model IEnumerable<FinalProject.Models.Product>
 @{
-    ViewData["Title"] = "All Products";
+    ViewData["Title"] = "كل المنتجات";
 }
 
-<h1>All Products</h1>
+<h1>كل المنتجات</h1>
 
 @if (TempData["Success"] != null)
 {
@@ -17,30 +17,30 @@
 <form method="get" class="row g-2 mb-3">
     <div class="col-auto">
         <input type="text" name="search" value="@ViewBag.Search" class="form-control"
-               placeholder="Search by product or seller email" />
+               placeholder="ابحث باسم المنتج أو بريد البائع الإلكتروني" />
     </div>
     <div class="col-auto">
-        <button type="submit" class="btn btn-outline-primary">Search</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        <button type="submit" class="btn btn-outline-primary">بحث</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">إعادة تعيين</a>
     </div>
 </form>
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No products found.</div>
+    <div class="alert alert-info">لم يتم العثور على منتجات.</div>
 }
 else
 {
     <table class="table table-bordered align-middle">
         <thead class="table-light">
             <tr>
-                <th>Image</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Seller</th>
-                <th>Price</th>
-                <th>Qty</th>
-                <th>Actions</th>
+                <th>الصورة</th>
+                <th>الاسم</th>
+                <th>الفئة</th>
+                <th>البائع</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجراءات</th>
             </tr>
         </thead>
         <tbody>
@@ -60,7 +60,7 @@ else
                     <td>@item.Price.ToString("N2")</td>
                     <td>@item.AvailableQuantity</td>
                     <td>
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Remove</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">إزالة</a>
                     </td>
                 </tr>
             }

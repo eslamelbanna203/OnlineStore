@@ -1,9 +1,9 @@
-﻿@model FinalProject.ViewModels.CartViewModel
+@model FinalProject.ViewModels.CartViewModel
 @{
-    ViewData["Title"] = "Shopping Cart";
+    ViewData["Title"] = "سلة التسوق";
 }
 
-<h1 class="mb-4">Shopping Cart</h1>
+<h1 class="mb-4">سلة التسوق</h1>
 
 @if (TempData["Success"] != null)
 {
@@ -17,8 +17,8 @@
 @if (!Model.Items.Any())
 {
     <div class="alert alert-info">
-        Your cart is empty.
-        <a asp-controller="Products" asp-action="Index">Browse products</a>
+        سلة التسوق فارغة.
+        <a asp-controller="Products" asp-action="Index">تصفح المنتجات</a>
     </div>
 }
 else
@@ -26,10 +26,10 @@ else
     <table class="table align-middle">
         <thead>
             <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th class="text-center">Quantity</th>
-                <th>Subtotal</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th class="text-center">الكمية</th>
+                <th>الإجمالي الفرعي</th>
                 <th></th>
             </tr>
         </thead>
@@ -70,7 +70,7 @@ else
                 <td>
                     <form asp-action="Remove" method="post">
                         <input type="hidden" name="cartItemId" value="@item.CartItemId" />
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                        <button type="submit" class="btn btn-sm btn-outline-danger">إزالة</button>
                     </form>
                 </td>
             </tr>
@@ -78,22 +78,22 @@ else
         </tbody>
         <tfoot>
             <tr>
-                <th colspan="3" class="text-end">Total:</th>
+                <th colspan="3" class="text-end">الإجمالي:</th>
                 <th colspan="2">@Model.Total.ToString("C")</th>
             </tr>
         </tfoot>
     </table>
 
     <div class="d-flex justify-content-between">
-        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Continue Shopping</a>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">متابعة التسوق</a>
 
         @if (Model.HasStockIssues)
         {
-            <button class="btn btn-success" disabled>Fix stock issues to checkout</button>
+            <button class="btn btn-success" disabled>عالج مشاكل المخزون لإتمام الطلب</button>
         }
         else
         {
-            <a asp-action="Checkout" class="btn btn-success">Proceed to Checkout</a>
+            <a asp-action="Checkout" class="btn btn-success">إتمام الشراء</a>
         }
     </div>
 }

@@ -1,4 +1,4 @@
-﻿@using FinalProject.ViewModels
+@using FinalProject.ViewModels
 @model ProductDetailsViewModel
 
 @{
@@ -9,10 +9,10 @@
 <div class="container my-5">
 
     <!-- Product breadcrumb -->
-    <nav aria-label="breadcrumb">
+    <nav aria-label="مسار التنقل">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a asp-action="Index">Products</a>
+                <a asp-action="Index">المنتجات</a>
             </li>
 
             <li class="breadcrumb-item active" aria-current="page">
@@ -41,7 +41,7 @@
                 {
                     <div class="bg-light d-flex align-items-center justify-content-center text-muted rounded"
                          style="height: 300px;">
-                        No image
+                        لا توجد صورة
                     </div>
                 }
 
@@ -79,7 +79,7 @@
 
             <!-- Price -->
             <h3 class="text-success my-3">
-                @Model.Product.Price.ToString("N2") EGP
+                @Model.Product.Price.ToString("N2") جنيه
             </h3>
 
 
@@ -87,7 +87,7 @@
             @if (!string.IsNullOrEmpty(Model.SellerName))
             {
                 <p class="text-muted mb-2">
-                    Sold by:
+                    يباع بواسطة:
                     <strong>@Model.SellerName</strong>
                 </p>
             }
@@ -104,18 +104,18 @@
             <!-- Product Availability -->
             <div class="mb-3">
 
-                <strong>Availability: </strong>
+                <strong>التوفر: </strong>
 
                 @if (Model.Product.AvailableQuantity > 0)
                 {
                     <span class="text-success">
-                        In Stock (@Model.Product.AvailableQuantity available)
+                        متوفر في المخزون (@Model.Product.AvailableQuantity قطعة)
                     </span>
                 }
                 else
                 {
                     <span class="text-danger">
-                        Out of Stock
+                        نفد من المخزون
                     </span>
                 }
 
@@ -146,7 +146,7 @@
                         <button type="submit"
                                 class="btn btn-success px-4 py-2">
 
-                            Add to Cart
+                            أضف إلى السلة
 
                         </button>
 
@@ -195,7 +195,7 @@
                        asp-action="Login"
                        class="btn btn-outline-danger px-4 py-2">
 
-                        ♡ Log in to use Wishlist
+                        ♡ سجل الدخول لاستخدام قائمة الأمنيات
 
                     </a>
                 }
@@ -205,7 +205,7 @@
                 <a asp-action="Index"
                    class="btn btn-outline-secondary px-4 py-2">
 
-                    Back to Catalog
+                    العودة إلى الكتالوج
 
                 </a>
 
@@ -224,7 +224,7 @@
 
         <h4 class="mb-3">
 
-            Customer Reviews
+            تقييمات العملاء
 
             <small class="text-muted fs-6">
                 (@Model.ReviewCount)
@@ -259,11 +259,11 @@
                 <a asp-controller="Account"
                    asp-action="Login">
 
-                    Log in
+                    تسجيل الدخول
 
                 </a>
 
-                to write a review.
+                لكتابة تقييم.
 
             </div>
         }
@@ -284,8 +284,8 @@
 
                 <h5>
                     @(Model.ReviewInput.Rating > 0
-                        ? "Edit your review"
-                        : "Write a review")
+                        ? "تعديل تقييمك"
+                        : "اكتب تقييمًا")
                 </h5>
 
 
@@ -305,7 +305,7 @@
                             required>
 
                         <option value="">
-                            Choose...
+                            اختر...
                         </option>
 
                         @for (var i = 5; i >= 1; i--)
@@ -349,7 +349,7 @@
                     <button type="submit"
                             class="btn btn-primary">
 
-                        Submit review
+                        إرسال التقييم
 
                     </button>
 
@@ -374,7 +374,7 @@
         @if (!Model.Reviews.Any())
         {
             <p class="text-muted">
-                No reviews yet.
+                لا توجد تقييمات بعد.
             </p>
         }
         else
@@ -428,7 +428,7 @@
                         <form asp-controller="Reviews"
                               asp-action="Delete"
                               method="post"
-                              onsubmit="return confirm('Delete your review?');">
+                              onsubmit="return confirm('هل تريد حذف تقييمك؟');">
 
                             <input type="hidden"
                                    name="id"
@@ -437,7 +437,7 @@
                             <button type="submit"
                                     class="btn btn-sm btn-outline-danger">
 
-                                Delete my review
+                                حذف تقييمي
 
                             </button>
 

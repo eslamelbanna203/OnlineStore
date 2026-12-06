@@ -1,18 +1,18 @@
-﻿@model List<FinalProject.Models.WishlistItem>
+@model List<FinalProject.Models.WishlistItem>
 
 @{
-    ViewData["Title"] = "My Wishlist";
+    ViewData["Title"] = "قائمة أمنياتي";
 }
 
 <div class="container my-4">
-    <h2 class="mb-4">My Wishlist</h2>
+    <h2 class="mb-4">قائمة أمنياتي</h2>
 
     @if (!Model.Any())
     {
         <div class="alert alert-info text-center p-5">
-            <h4>Your wishlist is empty</h4>
-            <p class="mb-3">Tap the heart on any product to save it here.</p>
-            <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Explore products</a>
+            <h4>قائمة أمنياتك فارغة</h4>
+            <p class="mb-3">اضغط على رمز القلب في أي منتج لحفظه هنا.</p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary">تصفح المنتجات</a>
         </div>
     }
     else
@@ -29,32 +29,32 @@
                         }
                         else
                         {
-                            <div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 200px;">No image</div>
+                            <div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 200px;">لا توجد صورة</div>
                         }
 
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title">@product.Name</h5>
-                            <p class="text-muted small mb-1">Category: @(product.Category?.Name ?? "not specified")</p>
+                            <p class="text-muted small mb-1">الفئة: @(product.Category?.Name ?? "غير محدد")</p>
                             <p class="h5 text-success">@product.Price.ToString("N2") EGP</p>
                             <p class="small @(product.AvailableQuantity > 0 ? "text-success" : "text-danger")">
-                                @(product.AvailableQuantity > 0 ? "In stock" : "Out of stock")
+                                @(product.AvailableQuantity > 0 ? "متوفر في المخزون" : "نفد من المخزون")
                             </p>
 
                             <div class="d-flex gap-2 mt-auto">
-                                <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">View</a>
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">عرض</a>
 
                                 @if (product.AvailableQuantity > 0)
                                 {
                                     <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
                                         <input type="hidden" name="productId" value="@product.Id" />
                                         <input type="hidden" name="quantity" value="1" />
-                                        <button type="submit" class="btn btn-success btn-sm">Add to Cart</button>
+                                        <button type="submit" class="btn btn-success btn-sm">أضف إلى السلة</button>
                                     </form>
                                 }
 
                                 <form asp-action="Remove" method="post" class="ms-auto">
                                     <input type="hidden" name="productId" value="@product.Id" />
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">إزالة</button>
                                 </form>
                             </div>
                         </div>

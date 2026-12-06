@@ -30,7 +30,7 @@ namespace FinalProject.Controllers
 
             if (!ModelState.IsValid)
             {
-                TempData["ReviewError"] = "Please choose a rating from 1 to 5 and write a comment (max 1000 characters).";
+                TempData["ReviewError"] = "اختر تقييمًا من ١ إلى ٥ واكتب تعليقًا لا يتجاوز ١٠٠٠ حرف.";
                 return BackToProduct(input.ProductId);
             }
 
@@ -42,13 +42,13 @@ namespace FinalProject.Controllers
 
             if (product.SellerId == userId)
             {
-                TempData["ReviewError"] = "You can't review your own product.";
+                TempData["ReviewError"] = "لا يمكنك تقييم منتجك الخاص.";
                 return BackToProduct(product.Id);
             }
 
             if (!await _purchaseVerifier.HasPurchasedAsync(userId, product.Id))
             {
-                TempData["ReviewError"] = "Only customers who purchased this product can review it.";
+                TempData["ReviewError"] = "يمكن للعملاء الذين اشتروا هذا المنتج فقط تقييمه.";
                 return BackToProduct(product.Id);
             }
 
@@ -75,12 +75,12 @@ namespace FinalProject.Controllers
             try
             {
                 await _context.SaveChangesAsync();
-                TempData["ReviewSuccess"] = "Your review has been saved.";
+                TempData["ReviewSuccess"] = "تم حفظ تقييمك.";
             }
             catch (DbUpdateException)
             {
                 // e.g. two simultaneous submits hitting the unique (Product, User) index
-                TempData["ReviewError"] = "Could not save your review. Please try again.";
+                TempData["ReviewError"] = "تعذر حفظ تقييمك. يرجى المحاولة مرة أخرى.";
             }
 
             return BackToProduct(product.Id);
@@ -103,7 +103,7 @@ namespace FinalProject.Controllers
             _context.Reviews.Remove(review);
             await _context.SaveChangesAsync();
 
-            TempData["ReviewSuccess"] = "Your review has been deleted.";
+            TempData["ReviewSuccess"] = "تم حذف تقييمك.";
             return BackToProduct(productId);
         }
 

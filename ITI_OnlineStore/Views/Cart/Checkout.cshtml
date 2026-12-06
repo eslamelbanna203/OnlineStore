@@ -1,13 +1,13 @@
-﻿@model FinalProject.ViewModels.CheckoutViewModel
+@model FinalProject.ViewModels.CheckoutViewModel
 @{
-    ViewData["Title"] = "Checkout";
+    ViewData["Title"] = "إتمام الشراء";
 }
 
-<h1 class="mb-4">Checkout</h1>
+<h1 class="mb-4">إتمام الشراء</h1>
 
 <div class="row">
     <div class="col-md-7">
-        <h4>Shipping Information</h4>
+        <h4>معلومات الشحن</h4>
 
         <form asp-action="Checkout" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -24,13 +24,13 @@
                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
             </div>
 
-            <a asp-action="Index" class="btn btn-outline-secondary">Back to Cart</a>
-            <button type="submit" class="btn btn-success">Place Order</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">العودة إلى السلة</a>
+            <button type="submit" class="btn btn-success">تأكيد الطلب</button>
         </form>
     </div>
 
     <div class="col-md-5">
-        <h4>Order Summary</h4>
+        <h4>ملخص الطلب</h4>
         <ul class="list-group mb-3">
             @foreach (var item in Model.Items)
             {
@@ -40,7 +40,7 @@
                 </li>
             }
             <li class="list-group-item d-flex justify-content-between fw-bold">
-                <span>Total</span>
+                <span>الإجمالي</span>
                 <span>@Model.Total.ToString("C")</span>
             </li>
         </ul>

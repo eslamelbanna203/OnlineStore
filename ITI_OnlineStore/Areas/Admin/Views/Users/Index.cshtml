@@ -1,10 +1,10 @@
 ﻿@model List<FinalProject.ViewModels.AdminUserViewModel>
 @{
-    ViewData["Title"] = "Users";
+    ViewData["Title"] = "المستخدمون";
     var currentUserId = ViewBag.CurrentUserId as string;
 }
 
-<h1 class="mb-4">Users</h1>
+<h1 class="mb-4">المستخدمون</h1>
 
 @if (TempData["Success"] != null)
 {
@@ -17,18 +17,18 @@
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No users found.</div>
+    <div class="alert alert-info">لم يتم العثور على مستخدمين.</div>
 }
 else
 {
     <table class="table table-hover align-middle">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th>الاسم</th>
+                <th>البريد الإلكتروني</th>
+                <th>الدور</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
             </tr>
         </thead>
         <tbody>
@@ -41,11 +41,11 @@ else
                     <td>
                         @if (user.IsSuspended)
                         {
-                            <span class="badge bg-danger">Suspended</span>
+                            <span class="badge bg-danger">موقوف</span>
                         }
                         else
                         {
-                            <span class="badge bg-success">Active</span>
+                            <span class="badge bg-success">نشط</span>
                         }
                     </td>
                     <td>
@@ -56,15 +56,15 @@ else
                         else if (user.IsSuspended)
                         {
                             <form asp-action="Activate" asp-route-id="@user.Id" method="post" style="display:inline"
-                                  onsubmit="return confirm('Activate this user?');">
-                                <button type="submit" class="btn btn-success btn-sm">Activate</button>
+                                  onsubmit="return confirm('هل تريد تفعيل هذا المستخدم؟');">
+                                <button type="submit" class="btn btn-success btn-sm">تفعيل</button>
                             </form>
                         }
                         else
                         {
                             <form asp-action="Suspend" asp-route-id="@user.Id" method="post" style="display:inline"
-                                  onsubmit="return confirm('Suspend this user? They will be signed out and unable to log in.');">
-                                <button type="submit" class="btn btn-danger btn-sm">Suspend</button>
+                                  onsubmit="return confirm('هل تريد إيقاف هذا المستخدم؟ سيتم تسجيل خروجه ولن يتمكن من الدخول.');">
+                                <button type="submit" class="btn btn-danger btn-sm">إيقاف</button>
                             </form>
                         }
                     </td>

@@ -1,9 +1,9 @@
-﻿@model FinalProject.ViewModels.ProductViewModel
+@model FinalProject.ViewModels.ProductViewModel
 @{
-    ViewData["Title"] = "Edit Product";
+    ViewData["Title"] = "تعديل المنتج";
 }
 
-<h1>Edit Product</h1>
+<h1>تعديل المنتج</h1>
 
 <div class="row">
     <div class="col-md-6">
@@ -39,25 +39,25 @@
             <div class="mb-3">
                 <label asp-for="CategoryId" class="form-label"></label>
                 <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
-                    <option value="0">-- Select a category --</option>
+                    <option value="0">-- اختر فئة --</option>
                 </select>
                 <span asp-validation-for="CategoryId" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label d-block">Current Image</label>
+                <label class="form-label d-block">الصورة الحالية</label>
                 @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
                 {
                     <img src="@Url.Content("~/images/products/" + Model.ExistingImagePath)" alt="Current image"
                          style="width:120px;height:120px;object-fit:cover" class="rounded mb-2" />
                 }
-                <label asp-for="ImageFile" class="form-label d-block">Replace image (optional)</label>
+                <label asp-for="ImageFile" class="form-label d-block">استبدال الصورة (اختياري)</label>
                 <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" class="form-control" />
                 <span asp-validation-for="ImageFile" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+            <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
         </form>
     </div>
 </div>

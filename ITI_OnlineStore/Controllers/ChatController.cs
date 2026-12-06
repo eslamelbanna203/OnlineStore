@@ -25,11 +25,11 @@ namespace FinalProject.Controllers
         public async Task<IActionResult> Send([FromBody] ChatRequest? request, CancellationToken cancellationToken)
         {
             if (request == null || string.IsNullOrWhiteSpace(request.Message))
-                return BadRequest(new { error = "Please type a message." });
+                return BadRequest(new { error = "يرجى كتابة رسالة." });
 
             var message = request.Message.Trim();
             if (message.Length > MaxMessageLength)
-                return BadRequest(new { error = $"Please keep your message under {MaxMessageLength} characters." });
+                return BadRequest(new { error = $"يجب ألا تتجاوز رسالتك {MaxMessageLength} حرفًا." });
 
             // Never trust the browser: limit and sanitise the history it sends back.
             var history = (request.History ?? new List<ChatTurn>())

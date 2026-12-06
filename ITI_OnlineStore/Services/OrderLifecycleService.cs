@@ -21,10 +21,10 @@ namespace FinalProject.Services
                 .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId);
 
             if (order == null)
-                return (false, "Order not found.");
+                return (false, "لم يتم العثور على الطلب.");
 
             if (!OrderStatusRules.CanCustomerCancel(order.Status))
-                return (false, $"This order is already {order.Status} and can no longer be cancelled.");
+                return (false, $"الطلب بحالة {order.Status.ToArabicLabel()} بالفعل ولا يمكن إلغاؤه الآن.");
 
             return await TransitionAsync(order, OrderStatus.Cancelled);
         }
@@ -39,10 +39,10 @@ namespace FinalProject.Services
                                           o.Items.Any(i => i.SellerId == sellerId));
 
             if (order == null)
-                return (false, "Order not found.");
+                return (false, "لم يتم العثور على الطلب.");
 
             if (!OrderStatusRules.SellerNextStatuses(order.Status).Contains(newStatus))
-                return (false, $"An order that is {order.Status} cannot be changed to {newStatus}.");
+                return (false, $"لا يمكن تغيير حالة الطلب من {order.Status.ToArabicLabel()} إلى {newStatus.ToArabicLabel()}.");
 
             return await TransitionAsync(order, newStatus);
         }
@@ -61,7 +61,7 @@ namespace FinalProject.Services
                 .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, newStatus));
 
             if (rows == 0)
-                return (false, "The order was changed by someone else. Please refresh and try again.");
+                return (false, "تم تعديل الطلب من مستخدم آخر. حدّث الصفحة ثم حاول مرة أخرى.");
 
             if (newStatus == OrderStatus.Cancelled)
             {
@@ -79,7 +79,7 @@ namespace FinalProject.Services
             }
 
             await transaction.CommitAsync();
-            return (true, $"Order #{order.Id} is now {newStatus}.");
+            return (true, $"تم تغيير حالة الطلب رقم #{order.Id} إلى {newStatus.ToArabicLabel()}.");
         }
     }
 }

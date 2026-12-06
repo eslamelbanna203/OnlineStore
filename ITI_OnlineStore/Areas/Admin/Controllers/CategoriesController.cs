@@ -37,14 +37,14 @@ namespace FinalProject.Areas.Admin.Controllers
             category.Name = category.Name?.Trim() ?? string.Empty;
 
             if (await _context.Categories.AnyAsync(c => c.Name == category.Name))
-                ModelState.AddModelError(nameof(category.Name), "A category with this name already exists.");
+                ModelState.AddModelError(nameof(category.Name), "توجد فئة بهذا الاسم بالفعل.");
 
             if (!ModelState.IsValid) return View(category);
 
             _context.Categories.Add(category);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Category created.";
+            TempData["Success"] = "تم إنشاء الفئة.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -68,7 +68,7 @@ namespace FinalProject.Areas.Admin.Controllers
             input.Name = input.Name?.Trim() ?? string.Empty;
 
             if (await _context.Categories.AnyAsync(c => c.Name == input.Name && c.Id != id))
-                ModelState.AddModelError(nameof(input.Name), "A category with this name already exists.");
+                ModelState.AddModelError(nameof(input.Name), "توجد فئة بهذا الاسم بالفعل.");
 
             if (!ModelState.IsValid) return View(input);
 
@@ -76,7 +76,7 @@ namespace FinalProject.Areas.Admin.Controllers
             category.Description = input.Description;
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Category updated.";
+            TempData["Success"] = "تم تحديث الفئة.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -101,15 +101,14 @@ namespace FinalProject.Areas.Admin.Controllers
 
             if (category.Products.Any())
             {
-                TempData["Error"] = "This category still contains products and cannot be deleted. " +
-                                    "Remove or move its products first.";
+                TempData["Error"] = "لا تزال هذه الفئة تحتوي على منتجات ولا يمكن حذفها. احذف المنتجات أو انقلها أولًا.";
                 return RedirectToAction(nameof(Index));
             }
 
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Category deleted.";
+            TempData["Success"] = "تم حذف الفئة.";
             return RedirectToAction(nameof(Index));
         }
     }

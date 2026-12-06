@@ -68,7 +68,7 @@ namespace FinalProject.Controllers
             // Block zero / negative quantities.
             if (quantity <= 0)
             {
-                TempData["Error"] = "Quantity must be at least 1.";
+                TempData["Error"] = "يجب أن تكون الكمية قطعة واحدة على الأقل.";
                 return backToProduct;
             }
 
@@ -77,7 +77,7 @@ namespace FinalProject.Controllers
 
             if (product.AvailableQuantity <= 0)
             {
-                TempData["Error"] = $"Sorry, \"{product.Name}\" is out of stock.";
+                TempData["Error"] = $"عذرًا، نفد مخزون المنتج \"{product.Name}\".";
                 return backToProduct;
             }
 
@@ -92,7 +92,7 @@ namespace FinalProject.Controllers
             if (newQuantity > product.AvailableQuantity)
             {
                 TempData["Error"] =
-                    $"Only {product.AvailableQuantity} unit(s) of \"{product.Name}\" are available.";
+                    $"المتاح من المنتج \"{product.Name}\" هو {product.AvailableQuantity} قطعة فقط.";
                 return backToProduct;
             }
 
@@ -111,7 +111,7 @@ namespace FinalProject.Controllers
             }
 
             await _context.SaveChangesAsync();
-            TempData["Success"] = $"\"{product.Name}\" was added to your cart.";
+            TempData["Success"] = $"تمت إضافة \"{product.Name}\" إلى سلة التسوق.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -134,7 +134,7 @@ namespace FinalProject.Controllers
             if (cartItem.Quantity + 1 > cartItem.Product!.AvailableQuantity)
             {
                 TempData["Error"] =
-                    $"Only {cartItem.Product.AvailableQuantity} unit(s) of \"{cartItem.Product.Name}\" are available.";
+                    $"المتاح من المنتج \"{cartItem.Product.Name}\" هو {cartItem.Product.AvailableQuantity} قطعة فقط.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -158,7 +158,7 @@ namespace FinalProject.Controllers
 
             if (cartItem.Quantity <= 1)
             {
-                TempData["Error"] = "Quantity cannot be less than 1. Use Remove to delete the item.";
+                TempData["Error"] = "لا يمكن أن تقل الكمية عن قطعة واحدة. استخدم زر الإزالة لحذف المنتج.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -182,7 +182,7 @@ namespace FinalProject.Controllers
 
             _context.CartItems.Remove(cartItem);
             await _context.SaveChangesAsync();
-            TempData["Success"] = "Item removed from your cart.";
+            TempData["Success"] = "تم حذف المنتج من سلة التسوق.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -196,7 +196,7 @@ namespace FinalProject.Controllers
 
             if (!items.Any())
             {
-                TempData["Error"] = "Your cart is empty.";
+                TempData["Error"] = "سلة التسوق فارغة.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -224,7 +224,7 @@ namespace FinalProject.Controllers
 
             if (!items.Any())
             {
-                TempData["Error"] = "Your cart is empty.";
+                TempData["Error"] = "سلة التسوق فارغة.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -263,12 +263,12 @@ namespace FinalProject.Controllers
             if (!result.Success)
             {
                 ModelState.AddModelError(string.Empty,
-                    result.ErrorMessage ?? "Could not place the order.");
+                    result.ErrorMessage ?? "تعذر إتمام الطلب.");
                 return View(model);
             }
 
             // The order was created and the cart was already cleared inside the same transaction.
-            TempData["Success"] = $"Your order #{result.OrderId} was placed successfully!";
+            TempData["Success"] = $"تم تسجيل طلبك رقم #{result.OrderId} بنجاح!";
             return RedirectToAction("Details", "Orders", new { id = result.OrderId });
         }
 
@@ -278,13 +278,13 @@ namespace FinalProject.Controllers
             foreach (var item in items)
             {
                 if (item.Quantity <= 0)
-                    return $"Invalid quantity for \"{item.ProductName}\".";
+                    return $"الكمية غير صالحة للمنتج \"{item.ProductName}\".";
 
                 if (item.AvailableQuantity <= 0)
-                    return $"\"{item.ProductName}\" is out of stock. Please remove it from your cart.";
+                    return $"نفد مخزون \"{item.ProductName}\". يرجى إزالته من سلة التسوق.";
 
                 if (item.Quantity > item.AvailableQuantity)
-                    return $"Only {item.AvailableQuantity} unit(s) of \"{item.ProductName}\" are available. Please reduce the quantity.";
+                    return $"المتاح من \"{item.ProductName}\" هو {item.AvailableQuantity} قطعة فقط. يرجى تقليل الكمية.";
             }
             return null;
         }

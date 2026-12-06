@@ -14,9 +14,9 @@
 
         // The most important role is shown (a seller is also a customer).
         public string RoleDisplay =>
-            Roles.Contains("Administrator") ? "Administrator" :
-            Roles.Contains("Seller") ? "Seller" :
-            Roles.Contains("Customer") ? "Customer" :
+            Roles.Contains("Administrator") ? "مدير" :
+            Roles.Contains("Seller") ? "بائع" :
+            Roles.Contains("Customer") ? "عميل" :
             (Roles.Count > 0 ? string.Join(", ", Roles) : "-");
 
         public bool IsAdministrator => Roles.Contains("Administrator");

@@ -16,7 +16,7 @@ namespace FinalProject.Services
         public async Task<OrderHandoffResult> PlaceOrderAsync(CheckoutSummary summary)
         {
             if (summary.Lines.Count == 0)
-                return OrderHandoffResult.Fail("Your cart is empty.");
+                return OrderHandoffResult.Fail("سلة التسوق فارغة.");
 
             // If we return before CommitAsync, the transaction is rolled back automatically.
             await using var transaction = await _context.Database.BeginTransactionAsync();
@@ -45,7 +45,7 @@ namespace FinalProject.Services
                     if (line.Quantity <= 0 || !products.TryGetValue(line.ProductId, out var product))
                     {
                         return OrderHandoffResult.Fail(
-                            $"\"{line.ProductName}\" is no longer available.");
+                            $"لم يعد المنتج \"{line.ProductName}\" متاحًا.");
                     }
 
                     // Atomic stock decrease: it only succeeds if enough stock is still there.
@@ -59,7 +59,7 @@ namespace FinalProject.Services
                     if (rows == 0)
                     {
                         return OrderHandoffResult.Fail(
-                            $"Not enough stock for \"{product.Name}\". Please update your cart.");
+                            $"المخزون غير كافٍ للمنتج \"{product.Name}\". يرجى تحديث سلة التسوق.");
                     }
 
                     order.Items.Add(new OrderItem
@@ -88,7 +88,7 @@ namespace FinalProject.Services
             catch (Exception)
             {
                 return OrderHandoffResult.Fail(
-                    "Something went wrong while placing your order. Your cart has been kept.");
+                    "حدث خطأ أثناء تسجيل طلبك. احتفظنا بمحتويات سلة التسوق.");
             }
         }
     }

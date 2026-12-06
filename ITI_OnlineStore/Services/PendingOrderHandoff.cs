@@ -8,7 +8,7 @@
         public Task<OrderHandoffResult> PlaceOrderAsync(CheckoutSummary summary)
         {
             return Task.FromResult(OrderHandoffResult.Fail(
-                "The Orders module is not connected yet. Your cart has been kept."));
+                "وحدة الطلبات غير متصلة بعد. احتفظنا بمحتويات سلة التسوق."));
         }
     }
 }

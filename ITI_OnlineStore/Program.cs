@@ -3,6 +3,8 @@ using FinalProject.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FinalProject.Services;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -77,6 +79,14 @@ builder.Services.AddRateLimiter(options =>
 
 
 var app = builder.Build();
+
+var arabicCulture = new CultureInfo("ar-EG");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(arabicCulture),
+    SupportedCultures = new[] { arabicCulture },
+    SupportedUICultures = new[] { arabicCulture }
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

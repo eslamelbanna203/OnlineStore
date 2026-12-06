@@ -9,4 +9,12 @@
         _                                         => "bg-danger"
     };
 }
-<span class="badge @css">@Model</span>
+<span class="badge @css">@(Model switch
+{
+    FinalProject.Models.OrderStatus.Pending => "قيد الانتظار",
+    FinalProject.Models.OrderStatus.Confirmed => "تم التأكيد",
+    FinalProject.Models.OrderStatus.Shipped => "تم الشحن",
+    FinalProject.Models.OrderStatus.Delivered => "تم التوصيل",
+    FinalProject.Models.OrderStatus.Cancelled => "ملغي",
+    _ => Model.ToString()
+})</span>

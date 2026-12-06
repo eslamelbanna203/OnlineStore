@@ -81,13 +81,13 @@ namespace FinalProject.Data
 
             var categoryDefinitions = new[]
             {
-                (Name: "Electronics", LegacyName: "إلكترونيات", Description: "Electronic devices and accessories"),
-                (Name: "Home & Kitchen", LegacyName: "منزل ومطبخ", Description: "Useful products for your home"),
-                (Name: "Sports", LegacyName: "رياضة", Description: "Sports and fitness equipment"),
-                (Name: "Fashion", LegacyName: "أزياء", Description: "Clothing and everyday accessories"),
-                (Name: "Computers", LegacyName: "", Description: "Laptops for work, study, and gaming"),
-                (Name: "Audio", LegacyName: "", Description: "Headphones and audio gear"),
-                (Name: "Beauty & Personal Care", LegacyName: "", Description: "Personal care products and accessories")
+                (Name: "إلكترونيات", LegacyName: "Electronics", Description: "أجهزة إلكترونية وملحقاتها"),
+                (Name: "المنزل والمطبخ", LegacyName: "Home & Kitchen", Description: "منتجات مفيدة لمنزلك"),
+                (Name: "الرياضة", LegacyName: "Sports", Description: "معدات الرياضة واللياقة البدنية"),
+                (Name: "الأزياء", LegacyName: "Fashion", Description: "ملابس وإكسسوارات يومية"),
+                (Name: "أجهزة الكمبيوتر", LegacyName: "Computers", Description: "أجهزة كمبيوتر محمولة للعمل والدراسة والألعاب"),
+                (Name: "الصوتيات", LegacyName: "Audio", Description: "سماعات وأجهزة صوتية"),
+                (Name: "الجمال والعناية الشخصية", LegacyName: "Beauty & Personal Care", Description: "منتجات العناية الشخصية وإكسسواراتها")
             };
             var categories = new Dictionary<string, Category>();
             foreach (var definition in categoryDefinitions)
@@ -108,12 +108,12 @@ namespace FinalProject.Data
 
             var catalog = new[]
             {
-                new { Name = "Black Wireless Headphones", Description = "Over-ear black headphones shown in the product photo.", Price = 1250m, Category = "Audio", Image = "OIP.webp" },
-                new { Name = "HP Victus Gaming Laptop", Description = "HP Victus laptop shown in the product photo, suitable for gaming and demanding work.", Price = 28999m, Category = "Computers", Image = "OIP (1).webp" },
-                new { Name = "Dell Laptop", Description = "Dell laptop shown in the product photo for everyday work and study.", Price = 15999m, Category = "Computers", Image = "s-l225.webp" },
-                new { Name = "Amber Skincare Bottle Set", Description = "A set of amber cosmetic and skincare containers, as shown in the photo.", Price = 890m, Category = "Beauty & Personal Care", Image = "images.jpg" },
-                new { Name = "Gold Accent Wireless Headphones", Description = "Over-ear headphones with gold accents, matching the product photo.", Price = 1749m, Category = "Audio", Image = "OIP (2).webp" },
-                new { Name = "Amber Cosmetic Containers", Description = "Amber glass cosmetic containers displayed as a coordinated set.", Price = 540m, Category = "Beauty & Personal Care", Image = "2adc63c1-cd44-408e-9207-32f4fbef94ad.jpg" }
+                new { Name = "سماعات رأس لاسلكية سوداء", Description = "سماعات رأس سوداء تغطي الأذن كما تظهر في صورة المنتج.", Price = 1250m, Category = "Audio", Image = "OIP.webp" },
+                new { Name = "لابتوب HP Victus للألعاب", Description = "لابتوب HP Victus مناسب للألعاب والأعمال التي تتطلب أداءً عاليًا.", Price = 28999m, Category = "Computers", Image = "OIP (1).webp" },
+                new { Name = "لابتوب Dell", Description = "لابتوب Dell للاستخدام اليومي والعمل والدراسة.", Price = 15999m, Category = "Computers", Image = "s-l225.webp" },
+                new { Name = "مجموعة عبوات للعناية بالبشرة", Description = "مجموعة من العبوات الزجاجية بلون كهرماني لمستحضرات التجميل والعناية بالبشرة.", Price = 890m, Category = "Beauty & Personal Care", Image = "images.jpg" },
+                new { Name = "سماعات رأس لاسلكية بلمسات ذهبية", Description = "سماعات رأس تغطي الأذن بلمسات ذهبية كما تظهر في صورة المنتج.", Price = 1749m, Category = "Audio", Image = "OIP (2).webp" },
+                new { Name = "عبوات مستحضرات تجميل كهرمانية", Description = "مجموعة متناسقة من العبوات الزجاجية الكهرمانية لمستحضرات التجميل.", Price = 540m, Category = "Beauty & Personal Care", Image = "2adc63c1-cd44-408e-9207-32f4fbef94ad.jpg" }
             };
 
             var existingProducts = await context.Products

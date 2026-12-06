@@ -81,7 +81,7 @@ namespace FinalProject.Controllers
 
             if (User.IsInRole("Seller"))
             {
-                TempData["Error"] = "You are already an approved seller.";
+                TempData["Error"] = "تمت الموافقة على طلبك وأصبحت بائعًا بالفعل.";
                 return RedirectToAction(nameof(RequestSellerRole));
             }
 
@@ -90,7 +90,7 @@ namespace FinalProject.Controllers
 
             if (hasPending)
             {
-                TempData["Error"] = "You already have a pending seller request.";
+                TempData["Error"] = "لديك طلب بائع قيد المراجعة بالفعل.";
                 return RedirectToAction(nameof(RequestSellerRole));
             }
 
@@ -104,7 +104,7 @@ namespace FinalProject.Controllers
             _context.SellerRequests.Add(sellerRequest);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Your seller request has been submitted.";
+            TempData["Success"] = "تم إرسال طلبك للانضمام كبائع.";
             return RedirectToAction(nameof(RequestSellerRole));
         }
     }

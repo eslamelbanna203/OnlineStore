@@ -23,11 +23,12 @@ namespace FinalProject.ViewModels
     {
         public int ProductId { get; set; }
 
-        [Range(1, 5)]
+        [Range(1, 5, ErrorMessage = "اختر تقييمًا من نجمة إلى خمس نجوم.")]
         public int Rating { get; set; }
 
-        [Required]
-        [StringLength(1000)]
+        [Required(ErrorMessage = "اكتب تعليقك.")]
+        [StringLength(1000, ErrorMessage = "يجب ألا يتجاوز التعليق ١٠٠٠ حرف.")]
+        [Display(Name = "التعليق")]
         public string Comment { get; set; } = string.Empty;
     }
 }

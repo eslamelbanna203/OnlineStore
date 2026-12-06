@@ -283,9 +283,9 @@ namespace FinalProject.Services
         private static string BuildOfflineReply(List<ChatProductCard> products)
         {
             if (products.Count == 0)
-                return "I couldn't find in-stock products matching that. Try a different keyword, category or price range.";
+                return "لم أجد منتجات متوفرة تطابق بحثك. جرّب كلمة بحث أو فئة أو نطاق سعر مختلفًا.";
 
-            return "Here are the best matches I found in our store:";
+            return "هذه أفضل المنتجات المطابقة التي وجدتها في المتجر:";
         }
 
         private static string Clean(string value) =>

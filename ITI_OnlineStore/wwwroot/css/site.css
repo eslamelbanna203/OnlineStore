@@ -21,6 +21,34 @@ body {
   margin-bottom: 60px;
   background-color: #f7f8fc;
   color: #172033;
+  direction: rtl;
+  text-align: right;
+}
+
+.form-check {
+  padding-right: 1.5em;
+  padding-left: 0;
+}
+
+.form-check .form-check-input {
+  float: right;
+  margin-right: -1.5em;
+  margin-left: 0;
+}
+
+.navbar-nav {
+  padding-right: 0;
+}
+
+.table th,
+.table td {
+  text-align: right;
+}
+
+input,
+textarea,
+select {
+  text-align: right;
 }
 
 .store-hero {
@@ -81,4 +109,38 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+html {
+  direction: rtl;
+}
+
+body {
+  direction: rtl;
+  text-align: right;
+}
+
+.form-check {
+  padding-right: 1.5em;
+  padding-left: 0;
+}
+
+.form-check .form-check-input {
+  float: right;
+  margin-right: -1.5em;
+  margin-left: 0;
+}
+
+.navbar-nav {
+  padding-right: 0;
+}
+
+.table th,
+.table td {
+  text-align: right;
+}
+
+input,
+textarea,
+select {
+  text-align: right;
 }

@@ -53,25 +53,25 @@ namespace FinalProject.Areas.Admin.Controllers
             var user = await _userManager.FindByIdAsync(id);
             if (user == null)
             {
-                TempData["Error"] = "User not found.";
+                TempData["Error"] = "لم يتم العثور على المستخدم.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (user.Id == _userManager.GetUserId(User))
             {
-                TempData["Error"] = "You cannot suspend your own account.";
+                TempData["Error"] = "لا يمكنك إيقاف حسابك بنفسك.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (await _userManager.IsInRoleAsync(user, "Administrator"))
             {
-                TempData["Error"] = "Administrator accounts cannot be suspended.";
+                TempData["Error"] = "لا يمكن إيقاف حسابات المديرين.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (user.IsSuspended)
             {
-                TempData["Error"] = "This user is already suspended.";
+                TempData["Error"] = "هذا المستخدم موقوف بالفعل.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -79,14 +79,14 @@ namespace FinalProject.Areas.Admin.Controllers
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
             {
-                TempData["Error"] = "Could not suspend the user.";
+                TempData["Error"] = "تعذر إيقاف المستخدم.";
                 return RedirectToAction(nameof(Index));
             }
 
             // Invalidates the user's existing login cookie so they are signed out on their next request.
             await _userManager.UpdateSecurityStampAsync(user);
 
-            TempData["Success"] = $"{user.Email} has been suspended.";
+            TempData["Success"] = $"تم إيقاف المستخدم {user.Email}.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -98,13 +98,13 @@ namespace FinalProject.Areas.Admin.Controllers
             var user = await _userManager.FindByIdAsync(id);
             if (user == null)
             {
-                TempData["Error"] = "User not found.";
+                TempData["Error"] = "لم يتم العثور على المستخدم.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (!user.IsSuspended)
             {
-                TempData["Error"] = "This user is already active.";
+                TempData["Error"] = "هذا المستخدم نشط بالفعل.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -112,9 +112,9 @@ namespace FinalProject.Areas.Admin.Controllers
             var result = await _userManager.UpdateAsync(user);
 
             if (result.Succeeded)
-                TempData["Success"] = $"{user.Email} has been activated.";
+                TempData["Success"] = $"تم تفعيل المستخدم {user.Email}.";
             else
-                TempData["Error"] = "Could not activate the user.";
+                TempData["Error"] = "تعذر تفعيل المستخدم.";
 
             return RedirectToAction(nameof(Index));
         }

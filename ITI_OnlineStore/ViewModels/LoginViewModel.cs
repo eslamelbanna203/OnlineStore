@@ -4,15 +4,17 @@ namespace FinalProject.ViewModels
 {
     public class LoginViewModel
     {
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = "البريد الإلكتروني مطلوب.")]
+        [EmailAddress(ErrorMessage = "أدخل بريدًا إلكترونيًا صحيحًا.")]
+        [Display(Name = "البريد الإلكتروني")]
         public string Email { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "كلمة المرور مطلوبة.")]
         [DataType(DataType.Password)]
+        [Display(Name = "كلمة المرور")]
         public string Password { get; set; } = string.Empty;
 
-        [Display(Name = "Remember me")]
+        [Display(Name = "تذكرني")]
         public bool RememberMe { get; set; }
     }
 }

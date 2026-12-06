@@ -8,20 +8,23 @@ namespace FinalProject.Models
     {
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(150)]
+        [Required(ErrorMessage = "اسم المنتج مطلوب.")]
+        [StringLength(150, ErrorMessage = "يجب ألا يتجاوز اسم المنتج ١٥٠ حرفًا.")]
+        [Display(Name = "اسم المنتج")]
         public string Name { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(2000)]
+        [Required(ErrorMessage = "وصف المنتج مطلوب.")]
+        [StringLength(2000, ErrorMessage = "يجب ألا يتجاوز وصف المنتج ٢٠٠٠ حرف.")]
+        [Display(Name = "الوصف")]
         public string Description { get; set; } = string.Empty;
 
         [Column(TypeName = "decimal(18,2)")]
-        [Range(typeof(decimal), "0.01", "1000000")]
+        [Range(typeof(decimal), "0.01", "1000000", ErrorMessage = "يجب أن يكون السعر أكبر من صفر.")]
+        [Display(Name = "السعر")]
         public decimal Price { get; set; }
 
-        [Display(Name = "Available Quantity")]
-        [Range(0, 100000)]
+        [Display(Name = "الكمية المتاحة")]
+        [Range(0, 100000, ErrorMessage = "يجب أن تكون الكمية بين ٠ و١٠٠٠٠٠.")]
         public int AvailableQuantity { get; set; }
 
         // Stores only the file name, e.g. "3f2a...c1.jpg".
@@ -31,7 +34,7 @@ namespace FinalProject.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Category
-        [Display(Name = "Category")]
+        [Display(Name = "الفئة")]
         public int CategoryId { get; set; }
         public Category? Category { get; set; }
 

@@ -1,25 +1,25 @@
-﻿@model List<FinalProject.ViewModels.SellerOrderRowViewModel>
+@model List<FinalProject.ViewModels.SellerOrderRowViewModel>
 @{
-    ViewData["Title"] = "Orders For My Products";
+    ViewData["Title"] = "طلبات منتجاتي";
 }
 
-<h1 class="mb-4">Orders For My Products</h1>
+<h1 class="mb-4">الطلبات الخاصة بمنتجاتي</h1>
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No orders contain your products yet.</div>
+    <div class="alert alert-info">لا توجد طلبات تحتوي على منتجاتك بعد.</div>
 }
 else
 {
     <table class="table table-hover align-middle">
         <thead>
             <tr>
-                <th>Order #</th>
-                <th>Date</th>
-                <th>Customer</th>
-                <th>My Items</th>
-                <th>My Total</th>
-                <th>Status</th>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>العميل</th>
+                <th>منتجاتي</th>
+                <th>إجمالي مبيعاتي</th>
+                <th>الحالة</th>
                 <th></th>
             </tr>
         </thead>
@@ -34,7 +34,7 @@ else
                     <td>@row.MyTotal.ToString("C")</td>
                     <td>@await Html.PartialAsync("_OrderStatusBadge", row.Status)</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@row.OrderId" class="btn btn-sm btn-outline-primary">Details</a>
+                        <a asp-action="Details" asp-route-id="@row.OrderId" class="btn btn-sm btn-outline-primary">التفاصيل</a>
                     </td>
                 </tr>
             }

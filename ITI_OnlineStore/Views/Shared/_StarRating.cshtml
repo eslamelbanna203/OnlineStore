@@ -1,8 +1,8 @@
-﻿@model FinalProject.ViewModels.RatingSummary
+@model FinalProject.ViewModels.RatingSummary
 @{
     var full = (int)Math.Round(Model.Average, MidpointRounding.AwayFromZero);
 }
-<span class="text-warning" title="@Model.Average.ToString("0.0") out of 5">
+<span class="text-warning" title="@Model.Average.ToString("0.0") من ٥">
     @for (var i = 1; i <= 5; i++)
     {
         <text>@(i <= full ? "★" : "☆")</text>
@@ -15,6 +15,6 @@
     }
     else
     {
-        <text>No reviews yet</text>
+        <text>لا توجد تقييمات بعد</text>
     }
 </small>

@@ -50,13 +50,13 @@ namespace FinalProject.Areas.Admin.Controllers
 
             if (request == null)
             {
-                TempData["Error"] = "Seller request not found.";
+                TempData["Error"] = "لم يتم العثور على طلب البائع.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (request.Status != SellerRequestStatus.Pending)
             {
-                TempData["Error"] = "Only pending requests can be approved.";
+                TempData["Error"] = "يمكن قبول الطلبات قيد المراجعة فقط.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -73,7 +73,7 @@ namespace FinalProject.Areas.Admin.Controllers
 
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Seller request approved.";
+            TempData["Success"] = "تم قبول طلب البائع.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -86,13 +86,13 @@ namespace FinalProject.Areas.Admin.Controllers
 
             if (request == null)
             {
-                TempData["Error"] = "Seller request not found.";
+                TempData["Error"] = "لم يتم العثور على طلب البائع.";
                 return RedirectToAction(nameof(Index));
             }
 
             if (request.Status != SellerRequestStatus.Pending)
             {
-                TempData["Error"] = "Only pending requests can be rejected.";
+                TempData["Error"] = "يمكن رفض الطلبات قيد المراجعة فقط.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -104,7 +104,7 @@ namespace FinalProject.Areas.Admin.Controllers
 
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Seller request rejected.";
+            TempData["Success"] = "تم رفض طلب البائع.";
             return RedirectToAction(nameof(Index));
         }
     }

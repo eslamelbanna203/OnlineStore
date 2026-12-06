@@ -1,10 +1,10 @@
-﻿@model FinalProject.Models.Product
+@model FinalProject.Models.Product
 @{
-    ViewData["Title"] = "Delete Product";
+    ViewData["Title"] = "حذف المنتج";
 }
 
-<h1>Delete Product</h1>
-<h4 class="text-danger">Are you sure you want to delete this product?</h4>
+<h1>حذف المنتج</h1>
+<h4 class="text-danger">هل أنت متأكد من حذف هذا المنتج؟</h4>
 
 <div class="card mb-3" style="max-width:600px">
     <div class="card-body">
@@ -14,15 +14,15 @@
                  style="width:150px;height:150px;object-fit:cover" class="rounded mb-3" />
         }
         <dl class="row mb-0">
-            <dt class="col-sm-4">Name</dt>
+            <dt class="col-sm-4">الاسم</dt>
             <dd class="col-sm-8">@Model.Name</dd>
-            <dt class="col-sm-4">Category</dt>
+            <dt class="col-sm-4">الفئة</dt>
             <dd class="col-sm-8">@Model.Category?.Name</dd>
-            <dt class="col-sm-4">Price</dt>
+            <dt class="col-sm-4">السعر</dt>
             <dd class="col-sm-8">@Model.Price.ToString("N2")</dd>
-            <dt class="col-sm-4">Quantity</dt>
+            <dt class="col-sm-4">الكمية</dt>
             <dd class="col-sm-8">@Model.AvailableQuantity</dd>
-            <dt class="col-sm-4">Description</dt>
+            <dt class="col-sm-4">الوصف</dt>
             <dd class="col-sm-8">@Model.Description</dd>
         </dl>
     </div>
@@ -30,6 +30,6 @@
 
 <form asp-action="Delete" method="post">
     <input type="hidden" name="id" value="@Model.Id" />
-    <button type="submit" class="btn btn-danger">Yes, Delete</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">نعم، احذف</button>
+    <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
 </form>

@@ -65,7 +65,7 @@ namespace FinalProject.Areas.Admin.Controllers
             _context.Products.Remove(product);
             await _context.SaveChangesAsync();
 
-            TempData["Success"] = "Product removed.";
+            TempData["Success"] = "تم حذف المنتج.";
             return RedirectToAction(nameof(Index));
         }
     }

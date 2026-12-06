@@ -1,35 +1,35 @@
-﻿@model FinalProject.ViewModels.SellerDashboardViewModel
+@model FinalProject.ViewModels.SellerDashboardViewModel
 @{
-    ViewData["Title"] = "Seller Dashboard";
+    ViewData["Title"] = "لوحة البائع";
 }
 
-<h1 class="mb-4">Seller Dashboard</h1>
+<h1 class="mb-4">لوحة البائع</h1>
 
 <div class="row g-3">
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">My Products</h6>
+                <h6 class="card-subtitle text-muted mb-2">منتجاتي</h6>
                 <p class="display-6 mb-2">@Model.MyProducts</p>
-                <a asp-controller="SellerProducts" asp-action="Index" class="small">View my products</a>
+                <a asp-controller="SellerProducts" asp-action="Index" class="small">عرض منتجاتي</a>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">My Orders</h6>
+                <h6 class="card-subtitle text-muted mb-2">طلباتي</h6>
                 <p class="display-6 mb-2">@Model.MyOrders</p>
-                <a asp-controller="SellerOrders" asp-action="Index" class="small">View my orders</a>
+                <a asp-controller="SellerOrders" asp-action="Index" class="small">عرض طلباتي</a>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card text-center h-100">
             <div class="card-body">
-                <h6 class="card-subtitle text-muted mb-2">My Sales</h6>
+                <h6 class="card-subtitle text-muted mb-2">مبيعاتي</h6>
                 <p class="display-6 mb-2">@Model.MySales.ToString("C")</p>
-                <span class="small text-muted">Cancelled orders are not counted</span>
+                <span class="small text-muted">لا تشمل الطلبات الملغاة</span>
             </div>
         </div>
     </div>
