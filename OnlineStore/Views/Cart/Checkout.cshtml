@@ -1,0 +1,52 @@
+﻿@model FinalProject.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="mb-4">Checkout</h1>
+
+<div class="row">
+    <div class="col-md-7">
+        <h4>Shipping Information</h4>
+
+        <form asp-action="Checkout" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ShippingAddress" class="form-label"></label>
+                <textarea asp-for="ShippingAddress" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to Cart</a>
+            <button type="submit" class="btn btn-success">Place Order</button>
+        </form>
+    </div>
+
+    <div class="col-md-5">
+        <h4>Order Summary</h4>
+        <ul class="list-group mb-3">
+            @foreach (var item in Model.Items)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>@item.ProductName × @item.Quantity</span>
+                    <span>@item.LineTotal.ToString("C")</span>
+                </li>
+            }
+            <li class="list-group-item d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span>@Model.Total.ToString("C")</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

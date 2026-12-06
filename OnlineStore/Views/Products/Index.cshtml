@@ -1,0 +1,120 @@
+﻿@model FinalProject.ViewModels.ProductCatalogViewModel
+
+@{
+    ViewData["Title"] = "Product Catalog";
+    var returnUrl = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+
+<div class="container my-4">
+    <h2 class="mb-4 text-center">Product Catalog</h2>
+
+    <form method="get" asp-action="Index" class="card p-3 mb-4 shadow-sm">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-4">
+                <input type="text" name="searchQuery" value="@Model.SearchQuery" class="form-control" placeholder="Search by product name or description" />
+            </div>
+
+            <div class="col-md-3">
+                <select name="categoryId" class="form-select">
+                    <option value="">All categories</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id" selected="@(Model.SelectedCategoryId == category.Id)">
+                            @category.Name
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="sortOrder" class="form-select">
+                    <option value="">Default sorting</option>
+                    <option value="price_asc" selected="@(Model.SortOrder == "price_asc")">Price: Low to High</option>
+                    <option value="price_desc" selected="@(Model.SortOrder == "price_desc")">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.Products.Any())
+    {
+        <div class="alert alert-info text-center">
+            No products match your search criteria.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var product in Model.Products)
+            {
+                Model.Ratings.TryGetValue(product.Id, out var rating);
+                var inWishlist = Model.WishlistProductIds.Contains(product.Id);
+                var imageUrl = string.IsNullOrEmpty(product.ImagePath)
+                    ? null
+                    : Url.Content("~/images/products/" + product.ImagePath);
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        @if (imageUrl != null)
+                        {
+                            <img src="@imageUrl" class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 200px;">No image</div>
+                        }
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="card-title">@product.Name</h5>
+
+                                @if (Model.IsAuthenticated)
+                                {
+                                    <form asp-controller="Wishlist" asp-action="@(inWishlist ? "Remove" : "Add")" method="post">
+                                        <input type="hidden" name="productId" value="@product.Id" />
+                                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                        <button type="submit" class="btn btn-sm btn-link text-danger fs-4 p-0 text-decoration-none"
+                                                title="@(inWishlist ? "Remove from wishlist" : "Add to wishlist")">
+                                            @(inWishlist ? "♥" : "♡")
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Account" asp-action="Login" class="text-danger fs-4 text-decoration-none" title="Log in to use the wishlist">♡</a>
+                                }
+                            </div>
+
+                            <div class="mb-2">
+                                <partial name="_StarRating" model="@(rating ?? new FinalProject.ViewModels.RatingSummary())" />
+                            </div>
+
+                            <p class="card-text text-muted small mb-2">
+                                Category: @(product.Category?.Name ?? "not specified")
+                            </p>
+                            <p class="card-text flex-grow-1">
+                                @(product.Description?.Length > 80 ? product.Description.Substring(0, 80) + "..." : product.Description)
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 mb-0 text-success">$@product.Price.ToString("F2")</span>
+                                <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">
+                                    View Details
+                                </a>
+                                <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                                    <input type="hidden" name="productId" value="@product.Id" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-success btn-sm">Add to Cart</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

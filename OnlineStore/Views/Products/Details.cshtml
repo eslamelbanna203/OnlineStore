@@ -1,0 +1,453 @@
+﻿@using FinalProject.ViewModels
+@model ProductDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Product.Name;
+    var returnUrl = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+
+<div class="container my-5">
+
+    <!-- Product breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index">Products</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                @Model.Product.Name
+            </li>
+        </ol>
+    </nav>
+
+
+    <!-- Product Details -->
+    <div class="row mt-4">
+
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4">
+
+            <div class="card border-0 shadow-sm">
+
+                @if (!string.IsNullOrEmpty(Model.Product.ImagePath))
+                {
+                    <img src="@Url.Content("~/images/products/" + Model.Product.ImagePath)"
+                         class="card-img-top img-fluid rounded"
+                         alt="@Model.Product.Name"
+                         style="max-height: 450px; object-fit: cover;">
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center text-muted rounded"
+                         style="height: 300px;">
+                        No image
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+        <!-- Product Information -->
+        <div class="col-md-6">
+
+            <!-- Category -->
+            <span class="badge bg-primary mb-2">
+                @Model.Product.Category?.Name
+            </span>
+
+            <!-- Product Name -->
+            <h2 class="fw-bold">
+                @Model.Product.Name
+            </h2>
+
+
+            <!-- Rating -->
+            <div class="mb-2">
+
+                <partial name="_StarRating"
+                         model="@(new RatingSummary
+                         {
+                             Average = Model.AverageRating,
+                             Count = Model.ReviewCount
+                         })" />
+
+            </div>
+
+
+            <!-- Price -->
+            <h3 class="text-success my-3">
+                $@Model.Product.Price.ToString("F2")
+            </h3>
+
+
+            <!-- Seller -->
+            @if (!string.IsNullOrEmpty(Model.SellerName))
+            {
+                <p class="text-muted mb-2">
+                    Sold by:
+                    <strong>@Model.SellerName</strong>
+                </p>
+            }
+
+
+            <!-- Description -->
+            <p class="text-muted lead">
+                @Model.Product.Description
+            </p>
+
+            <hr />
+
+
+            <!-- Product Availability -->
+            <div class="mb-3">
+
+                <strong>Availability: </strong>
+
+                @if (Model.Product.AvailableQuantity > 0)
+                {
+                    <span class="text-success">
+                        In Stock (@Model.Product.AvailableQuantity available)
+                    </span>
+                }
+                else
+                {
+                    <span class="text-danger">
+                        Out of Stock
+                    </span>
+                }
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                <!-- Add To Cart -->
+                @if (Model.Product.AvailableQuantity > 0)
+                {
+                    <form asp-controller="Cart"
+                          asp-action="Add"
+                          method="post"
+                          class="d-inline">
+
+                        @* Product ID sent to CartController *@
+                        <input type="hidden"
+                               name="productId"
+                               value="@Model.Product.Id" />
+
+                        @* Default quantity = 1 *@
+                        <input type="hidden"
+                               name="quantity"
+                               value="1" />
+
+                        <button type="submit"
+                                class="btn btn-success px-4 py-2">
+
+                            Add to Cart
+
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <button class="btn btn-secondary px-4 py-2"
+                            disabled>
+
+                        Out of Stock
+
+                    </button>
+                }
+
+
+                <!-- Wishlist -->
+                @if (Model.IsAuthenticated)
+                {
+                    <form asp-controller="Wishlist"
+                          asp-action="@(Model.IsInWishlist ? "Remove" : "Add")"
+                          method="post">
+
+                        <input type="hidden"
+                               name="productId"
+                               value="@Model.Product.Id" />
+
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@returnUrl" />
+
+                        <button type="submit"
+                                class="btn @(Model.IsInWishlist ? "btn-danger" : "btn-outline-danger") px-4 py-2">
+
+                            @(Model.IsInWishlist
+                                ? "♥ Remove from Wishlist"
+                                : "♡ Add to Wishlist")
+
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-outline-danger px-4 py-2">
+
+                        ♡ Log in to use Wishlist
+
+                    </a>
+                }
+
+
+                <!-- Back To Products -->
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary px-4 py-2">
+
+                    Back to Catalog
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <hr class="my-5" />
+
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+
+        <h4 class="mb-3">
+
+            Customer Reviews
+
+            <small class="text-muted fs-6">
+                (@Model.ReviewCount)
+            </small>
+
+        </h4>
+
+
+        <!-- Review Success Message -->
+        @if (TempData["ReviewSuccess"] is string okMessage)
+        {
+            <div class="alert alert-success">
+                @okMessage
+            </div>
+        }
+
+
+        <!-- Review Error Message -->
+        @if (TempData["ReviewError"] is string errorMessage)
+        {
+            <div class="alert alert-danger">
+                @errorMessage
+            </div>
+        }
+
+
+        <!-- User Not Logged In -->
+        @if (!Model.IsAuthenticated)
+        {
+            <div class="alert alert-info">
+
+                <a asp-controller="Account"
+                   asp-action="Login">
+
+                    Log in
+
+                </a>
+
+                to write a review.
+
+            </div>
+        }
+
+
+        <!-- User Can Review -->
+        else if (Model.CanReview)
+        {
+            <form asp-controller="Reviews"
+                  asp-action="Save"
+                  method="post"
+                  class="card card-body mb-4">
+
+                <input type="hidden"
+                       name="ProductId"
+                       value="@Model.Product.Id" />
+
+
+                <h5>
+                    @(Model.ReviewInput.Rating > 0
+                        ? "Edit your review"
+                        : "Write a review")
+                </h5>
+
+
+                <!-- Rating -->
+                <div class="mb-3">
+
+                    <label for="Rating"
+                           class="form-label">
+
+                        Rating
+
+                    </label>
+
+                    <select id="Rating"
+                            name="Rating"
+                            class="form-select w-auto"
+                            required>
+
+                        <option value="">
+                            Choose...
+                        </option>
+
+                        @for (var i = 5; i >= 1; i--)
+                        {
+                            <option value="@i"
+                                    selected="@(Model.ReviewInput.Rating == i)">
+
+                                @i ★
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <!-- Comment -->
+                <div class="mb-3">
+
+                    <label for="Comment"
+                           class="form-label">
+
+                        Comment
+
+                    </label>
+
+                    <textarea id="Comment"
+                              name="Comment"
+                              class="form-control"
+                              rows="3"
+                              maxlength="1000"
+                              required>@Model.ReviewInput.Comment</textarea>
+
+                </div>
+
+
+                <!-- Submit Review -->
+                <div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Submit review
+
+                    </button>
+
+                </div>
+
+            </form>
+        }
+
+
+        <!-- Review Not Allowed -->
+        else if (!string.IsNullOrEmpty(Model.ReviewBlockedReason))
+        {
+            <div class="alert alert-secondary">
+
+                @Model.ReviewBlockedReason
+
+            </div>
+        }
+
+
+        <!-- Reviews List -->
+        @if (!Model.Reviews.Any())
+        {
+            <p class="text-muted">
+                No reviews yet.
+            </p>
+        }
+        else
+        {
+            @foreach (var review in Model.Reviews)
+            {
+                <div class="border rounded p-3 mb-3">
+
+                    <!-- Review Header -->
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <span class="text-warning">
+
+                                @(new string('★', review.Rating)
+                                    + new string('☆', 5 - review.Rating))
+
+                            </span>
+
+                            <strong class="ms-2">
+                                @review.ReviewerName
+                            </strong>
+
+                        </div>
+
+
+                        <small class="text-muted">
+
+                            @review.CreatedAt.ToString("yyyy-MM-dd")
+
+                            @(review.UpdatedAt != null
+                                ? " (edited)"
+                                : "")
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Review Comment -->
+                    <p class="mb-2 mt-2">
+                        @review.Comment
+                    </p>
+
+
+                    <!-- Delete Own Review -->
+                    @if (Model.CurrentUserId != null &&
+                         review.UserId == Model.CurrentUserId)
+                    {
+                        <form asp-controller="Reviews"
+                              asp-action="Delete"
+                              method="post"
+                              onsubmit="return confirm('Delete your review?');">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@review.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger">
+
+                                Delete my review
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+            }
+        }
+
+    </section>
+
+</div>

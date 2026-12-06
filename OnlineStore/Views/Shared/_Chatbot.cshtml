@@ -1,0 +1,112 @@
+﻿@* Floating shopping assistant. Talks to POST /Chat/Send *@
+@Html.AntiForgeryToken()
+
+<style>
+    #chatbot-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 1050; }
+    #chatbot-panel { position: fixed; right: 20px; bottom: 70px; width: 340px; max-width: calc(100vw - 40px);
+                     height: 460px; max-height: calc(100vh - 100px); z-index: 1050; display: none; flex-direction: column; }
+    #chatbot-panel.open { display: flex; }
+    #chatbot-messages { flex: 1; overflow-y: auto; padding: .75rem; background: #f8f9fa; }
+    .chatbot-msg { margin-bottom: .6rem; padding: .45rem .7rem; border-radius: .6rem; max-width: 90%; white-space: pre-wrap; word-wrap: break-word; }
+    .chatbot-msg.user { background: #0d6efd; color: #fff; margin-left: auto; }
+    .chatbot-msg.assistant { background: #fff; border: 1px solid #dee2e6; }
+    .chatbot-product { display: block; margin-top: .35rem; padding: .35rem .5rem; border: 1px solid #dee2e6;
+                       border-radius: .4rem; background: #fff; text-decoration: none; color: inherit; font-size: .85rem; }
+    .chatbot-product:hover { background: #f1f3f5; }
+</style>
+
+<button id="chatbot-toggle" type="button" class="btn btn-primary rounded-pill shadow">Ask AI</button>
+
+<div id="chatbot-panel" class="card shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Shopping Assistant</strong>
+        <button id="chatbot-close" type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+    <div id="chatbot-messages">
+        <div class="chatbot-msg assistant">Hi! Tell me what you are looking for and I will find products for you.</div>
+    </div>
+    <div class="card-footer">
+        <div class="input-group">
+            <input id="chatbot-input" type="text" class="form-control" maxlength="500" placeholder="e.g. cheap laptop under 1000" />
+            <button id="chatbot-send" type="button" class="btn btn-primary">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var panel = document.getElementById('chatbot-panel');
+        var toggle = document.getElementById('chatbot-toggle');
+        var closeBtn = document.getElementById('chatbot-close');
+        var messages = document.getElementById('chatbot-messages');
+        var input = document.getElementById('chatbot-input');
+        var sendBtn = document.getElementById('chatbot-send');
+        var history = [];
+        var busy = false;
+
+        toggle.addEventListener('click', function () { panel.classList.toggle('open'); if (panel.classList.contains('open')) input.focus(); });
+        closeBtn.addEventListener('click', function () { panel.classList.remove('open'); });
+        sendBtn.addEventListener('click', send);
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+
+        function addMessage(role, text) {
+            var div = document.createElement('div');
+            div.className = 'chatbot-msg ' + role;
+            div.textContent = text;          // textContent: never interpret HTML
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+            return div;
+        }
+
+        function addProducts(container, products) {
+            (products || []).forEach(function (p) {
+                var a = document.createElement('a');
+                a.className = 'chatbot-product';
+                a.href = p.url;
+                a.textContent = p.name + ' - ' + Number(p.price).toFixed(2) + ' (' + p.category + ', ' + p.availableQuantity + ' in stock)';
+                container.appendChild(a);
+            });
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        async function send() {
+            var text = input.value.trim();
+            if (!text || busy) return;
+
+            busy = true;
+            sendBtn.disabled = true;
+            input.value = '';
+            addMessage('user', text);
+            var loading = addMessage('assistant', 'Thinking...');
+
+            try {
+                var token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                var res = await fetch('/Chat/Send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+                    body: JSON.stringify({ message: text, history: history.slice(-6) })
+                });
+
+                if (res.status === 429) {
+                    loading.textContent = 'You are sending messages too fast. Please wait a moment.';
+                } else if (!res.ok) {
+                    var err = null;
+                    try { err = await res.json(); } catch (e) { }
+                    loading.textContent = (err && err.error) ? err.error : 'Sorry, something went wrong. Please try again.';
+                } else {
+                    var data = await res.json();
+                    loading.textContent = data.reply;
+                    addProducts(loading, data.products);
+                    history.push({ role: 'user', content: text });
+                    history.push({ role: 'assistant', content: data.reply });
+                }
+            } catch (e) {
+                loading.textContent = 'Sorry, I could not reach the server. Please try again.';
+            } finally {
+                busy = false;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+    })();
+</script>

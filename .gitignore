@@ -1,0 +1,43 @@
+# .NET build output
+**/bin/
+**/obj/
+**/out/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local configuration and secrets
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Databases and backups
+*.mdf
+*.ldf
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Package source maps and development-only library files
+**/*.map
+OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-grid*
+OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot*
+OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities*
+OnlineStore/wwwroot/lib/bootstrap/dist/css/bootstrap-*.js
+OnlineStore/wwwroot/lib/bootstrap/dist/js/bootstrap.esm*
+OnlineStore/wwwroot/lib/jquery/dist/jquery.slim*

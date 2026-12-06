@@ -1,0 +1,49 @@
+﻿@model List<FinalProject.ViewModels.AdminSellerRequestViewModel>
+@{
+    ViewData["Title"] = "Seller Requests";
+}
+
+<h2>Seller Requests</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.FullName</td>
+                <td>@request.Email</td>
+                <td>@request.RequestDate.ToString("g")</td>
+                <td>@request.Status</td>
+                <td>
+                    @if (request.Status == FinalProject.Models.SellerRequestStatus.Pending)
+                    {
+                        <form asp-action="Approve" asp-route-id="@request.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form asp-action="Reject" asp-route-id="@request.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

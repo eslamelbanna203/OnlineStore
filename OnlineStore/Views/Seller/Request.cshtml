@@ -1,0 +1,34 @@
+﻿@model FinalProject.ViewModels.SellerRequestViewModel
+@{
+    ViewData["Title"] = "Request to become a Seller";
+}
+
+<h2>Request to become a Seller</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model.IsAlreadySeller)
+{
+    <p>You are already an approved seller.</p>
+}
+else if (Model.HasPendingRequest)
+{
+    <p>You have a pending seller request. Please wait for administrator review.</p>
+}
+else
+{
+    @if (Model.WasRejected)
+    {
+        <p class="text-warning">Your previous seller request was rejected. You may submit a new one.</p>
+    }
+    <form asp-action="Request" method="post">
+        <button type="submit" class="btn btn-primary">Submit Seller Request</button>
+    </form>
+}

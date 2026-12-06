@@ -1,0 +1,12 @@
+﻿@model FinalProject.Models.OrderStatus
+@{
+    var css = Model switch
+    {
+        FinalProject.Models.OrderStatus.Pending   => "bg-warning text-dark",
+        FinalProject.Models.OrderStatus.Confirmed => "bg-info text-dark",
+        FinalProject.Models.OrderStatus.Shipped   => "bg-primary",
+        FinalProject.Models.OrderStatus.Delivered => "bg-success",
+        _                                         => "bg-danger"
+    };
+}
+<span class="badge @css">@Model</span>

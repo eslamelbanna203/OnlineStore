@@ -1,0 +1,43 @@
+﻿@model List<FinalProject.ViewModels.SellerOrderRowViewModel>
+@{
+    ViewData["Title"] = "Orders For My Products";
+}
+
+<h1 class="mb-4">Orders For My Products</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No orders contain your products yet.</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>My Items</th>
+                <th>My Total</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td>#@row.OrderId</td>
+                    <td>@row.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@row.CustomerName</td>
+                    <td>@row.MyItemsCount</td>
+                    <td>@row.MyTotal.ToString("C")</td>
+                    <td>@await Html.PartialAsync("_OrderStatusBadge", row.Status)</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@row.OrderId" class="btn btn-sm btn-outline-primary">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
