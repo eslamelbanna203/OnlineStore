@@ -24,6 +24,24 @@
                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
             </div>
 
+            <fieldset class="border rounded-3 p-3 mb-3">
+                <legend class="float-none w-auto px-2 fs-6 fw-bold">طريقة الدفع</legend>
+                <label class="d-flex align-items-center gap-3 border rounded-3 p-3 mb-2">
+                    <input class="form-check-input mt-0" type="radio" name="paymentPreview" value="cash" checked />
+                    <span class="fs-4" aria-hidden="true">💵</span>
+                    <span><strong class="d-block">الدفع نقدًا عند الاستلام</strong><small class="text-muted">ادفع عند استلام طلبك</small></span>
+                </label>
+                <label class="d-flex align-items-center gap-3 border rounded-3 p-3">
+                    <input class="form-check-input mt-0" type="radio" name="paymentPreview" value="online" />
+                    <span class="fs-4" aria-hidden="true">💳</span>
+                    <span class="flex-grow-1"><strong class="d-block">الدفع الإلكتروني</strong><small class="text-muted">بطاقة بنكية أو محفظة إلكترونية</small></span>
+                    <span class="badge text-bg-secondary">قريبًا</span>
+                </label>
+                <div class="alert alert-warning mt-3 mb-0" id="onlinePaymentNotice" hidden>
+                    الدفع الإلكتروني غير مربوط حاليًا. اختر الدفع نقدًا لإتمام الطلب.
+                </div>
+            </fieldset>
+
             <a asp-action="Index" class="btn btn-outline-secondary">العودة إلى السلة</a>
             <button type="submit" class="btn btn-success">تأكيد الطلب</button>
         </form>
@@ -49,4 +67,11 @@
 
 @section Scripts {
     @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        document.querySelectorAll('input[name="paymentPreview"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.getElementById('onlinePaymentNotice').hidden = this.value !== 'online';
+            });
+        });
+    </script>
 }
