@@ -1,0 +1,26 @@
+@{
+    var successMessage = TempData["Success"] as string;
+    var errorMessage = TempData["Error"] as string;
+}
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="status" aria-live="polite">
+        <strong>تم بنجاح</strong><span class="me-2">@successMessage</span>
+        <button type="button" class="btn-close ms-0" data-bs-dismiss="alert" aria-label="إغلاق"></button>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" aria-live="assertive">
+        <strong>تعذر إتمام العملية</strong><span class="me-2">@errorMessage</span>
+        <button type="button" class="btn-close ms-0" data-bs-dismiss="alert" aria-label="إغلاق"></button>
+    </div>
+}
+<script>
+    document.querySelectorAll('.alert-success.alert-dismissible').forEach(function (alert) {
+        window.setTimeout(function () {
+            if (alert.isConnected && window.bootstrap) bootstrap.Alert.getOrCreateInstance(alert).close();
+        }, 6000);
+    });
+</script>
